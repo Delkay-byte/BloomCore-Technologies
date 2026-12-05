@@ -52,6 +52,13 @@ minimum of 24×24 CSS pixels. Fixed by giving it `inline-flex min-h-6 items-cent
 
 Re-audited: no button surface on any route at any of the 10 required viewports falls below 24×24.
 
+## Form field and dropdown contrast — D-10, fixed
+
+`field-contrast-qa.mjs` measures every quick-enquiry and contact field, placeholder, label and `<option>` in both
+themes. Before the fix, quick-enquiry text was `rgb(10, 40, 30)` on a translucent dark field in dark mode.
+After the fix all 70 checks pass: 12.71:1 (dark) and 14.87:1 (light) on field surfaces, with opaque theme-matched
+option popups. The custom pointer still yields the native I-beam over these fields.
+
 ## Why some things are deliberately not "fixed"
 
 | Observation | Why it is correct |

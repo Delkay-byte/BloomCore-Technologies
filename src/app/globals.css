@@ -923,6 +923,14 @@ html.bloom-cursor-active :is(a, button, [role="button"], summary, label) {
   color: var(--foreground-faint);
 }
 
+/* Native option popups do not composite a translucent select background.
+   Pin options to the same theme tokens as the field so no option is invisible
+   in dark or light mode. */
+select option {
+  color: var(--foreground);
+  background-color: var(--field);
+}
+
 .field:hover {
   border-color: var(--foreground-subtle);
 }

@@ -180,6 +180,47 @@ Vesper burger menu, aria states, Escape, nav-click, resize close, hero video loa
 | Production env vars verified | see `release-checklist.md` |
 | Deployment configuration verified | see `release-checklist.md` |
 
+## Follow-up pass — form field and dropdown contrast (D-10)
+
+Rerun after the contrast fix, against a fresh `npm run build` on `http://localhost:3100`:
+
+```
+node scripts/qa/field-contrast-qa.mjs http://localhost:3100
+field contrast: 70/70 PASS
+node scripts/qa/release-qa.mjs http://localhost:3100
+274/274 checks passed
+node scripts/qa/interaction-qa.mjs http://localhost:3100
+36/36 checks passed
+node scripts/qa/product-cta-qa.mjs http://localhost:3100
+RESULT: PASS
+npx tsc --noEmit
+exit 0
+npm run lint
+0 errors, 0 warnings
+npm test
+# tests 140 · # pass 140 · # fail 0
+npm run build
+19/19 routes, compiled successfully
+```
+
+Every quick-enquiry and contact field, placeholder, label and `<option>` was measured in both themes.
+Dark and light field pairs resolve to `rgb(241, 233, 214)` on `rgb(10, 42, 33)` (12.71:1) and
+`rgb(15, 43, 33)` on `rgb(255, 253, 246)` (14.87:1). Raw evidence: `field-contrast-results.json`;
+screenshots: `assets/field-contrast-{dark,light}-{quick,contact}.png`.
+
+Native option popups cannot be captured by Playwright screenshots on this host, so verification uses the
+computed option colour and its now-opaque background in a real Chromium session, recorded in the JSON.
+
+### Live production observation
+
+`qa-results.json` and `magnetic-coverage.json` hold a run made directly against `https://bloomcoretech.com` at
+17:18 UTC. That run recorded intermittent 500/503 responses and Cloudflare "Worker exceeded resource limits"
+pages on public routes — evidence that a live incident existed, not a local build failure. Direct rechecks of
+`/` and `/products` returned 200. `wrangler.jsonc` now opts out of
+`handle_cross_request_promise_resolution`, which drops OpenNext request-scoped cache promises after the
+originating request ends. The OpenNext build completes with that flag; the live effect must be confirmed by
+the post-deploy smoke test.
+
 ## Reproduce everything
 
 ```bash

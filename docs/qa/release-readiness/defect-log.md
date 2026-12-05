@@ -13,9 +13,9 @@ each has a regression test that exercises the actual behaviour.
 | --- | --- | --- | --- |
 | P0 — Critical | 0 | 0 | 0 |
 | P1 — High | 2 | 2 | 0 |
-| P2 — Medium | 4 | 4 | 0 |
+| P2 — Medium | 5 | 5 | 0 |
 | P3 — Low | 3 | 3 | 0 |
-| **Total** | **9** | **9** | **0** |
+| **Total** | **10** | **10** | **0** |
 
 ---
 
@@ -172,6 +172,23 @@ each has a regression test that exercises the actual behaviour.
 
 ---
 
+## D-10 — Quick-enquiry fields and dropdown options were unreadable in both themes
+
+| Field | Detail |
+| --- | --- |
+| **Severity** | **P2 — Medium** (user-reported: "dropdown options look invisible", "writings in the fields look dark when typing") |
+| **Route** | `/` (closing CTA quick enquiry); option styling also applies to `/contact` selectors and the Lead Desk selectors |
+| **Component** | `src/components/QuickEnquiry.tsx`, `src/app/globals.css` |
+| **Steps to reproduce** | 1. Open `/` with dark theme stored. 2. Type into Name, Email and Message. 3. Open the enquiry-type dropdown. 4. Toggle to light theme and repeat. |
+| **Expected result** | Labels, placeholders, typed text and every option use the active theme's foreground on its field surface, at ≥4.5:1. |
+| **Actual result** | Dark theme: labels and typed text computed `rgb(10, 40, 30)` on `oklab(0.898294 0.00279051 0.0505179 / 0.35)` — near-black on a dark field. Light theme: `rgb(241, 233, 214)` on a dark-tinted translucent field. Options carried a conflicting `text-foreground` class while the select used `text-accent-contrast`. |
+| **Root cause** | `text-accent-contrast` is the correct colour on a solid `bg-accent` band, but this form sits on `bg-background`. Its fields used `bg-accent-strong/35`, so text and field came from opposite palettes. Native `<option>` popups also ignore alpha compositing of the select background. |
+| **Fix implemented** | QuickEnquiry now uses the project's `.field` class and theme foreground tokens for labels, fields, placeholders, success, errors and notes; the option colour override was removed. Added `select option { color: var(--foreground); background-color: var(--field) }` so popups are opaque and theme-correct in every browser. No layout, copy or design-system change. |
+| **Regression test** | `scripts/qa/field-contrast-qa.mjs` — 70/70 checks across dark and light, home and contact, including every field and option. Measured 12.71:1 on quick fields; screenshots `assets/field-contrast-{dark,light}-{quick,contact}.png`. |
+| **Final status** | **FIXED** — verified against a fresh production build; all prior suites rerun green. |
+
+---
+
 ## Verified as not defective
 
 Issues considered and dismissed after investigation — recorded so a future pass does not "fix" them.
@@ -199,6 +216,7 @@ All of the following were run against the final production build:
 | `responsive-audit.mjs` | 140 | **140/140 PASS** |
 | `keyboard-audit.mjs` | 18 | **18/18 PASS** |
 | `product-cta-qa.mjs` | 7 | **7/7 PASS** |
+| `field-contrast-qa.mjs` | 70 | **70/70 PASS** (dark + light) |
 | `link-audit.mjs` | 84 | **83 PASS, 0 FAIL, 1 BLOCKED (LinkedIn)** |
 | `npm test` (unit) | 140 | **140/140 PASS** |
 | `npx tsc --noEmit` | — | **clean** |

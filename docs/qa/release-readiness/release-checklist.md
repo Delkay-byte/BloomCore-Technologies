@@ -52,7 +52,7 @@ Three states only: **PASS**, **FAIL**, **BLOCKED**. A skipped test is never a pa
 | Labels and semantics checked | **PASS** | 13 fields labelled; 0 unnamed links or buttons |
 | Cursor accessibility verified | **PASS** | Visible on sand, paper, white, deep forest, forest green; I-beam on inputs |
 | Reduced-motion behaviour verified | **PASS** | Content visible, all state changes work |
-| Contrast checked | **PASS** | Both themes legible; light theme uses warm paper ground |
+| Contrast checked | **PASS** | Both themes legible; D-10 fixed — 70/70 field and option checks, 12.71:1 dark, 14.87:1 light |
 
 ## Gate 5 — Responsive quality
 
@@ -72,7 +72,7 @@ Three states only: **PASS**, **FAIL**, **BLOCKED**. A skipped test is never a pa
 | ESLint (`npm run lint`) | **PASS** | no errors, no warnings |
 | Unit tests (`npm test`) | **PASS** | 140/140 |
 | Integration tests | **PASS** | covered by the endpoint suite in `form-integration-audit.md` |
-| End-to-end tests | **PASS** | 274 + 36 + 15 + 19 + 64 + 140 + 18 + 7 checks |
+| End-to-end tests | **PASS** | 274 + 36 + 15 + 19 + 64 + 140 + 18 + 7 + 70 field-contrast checks |
 | Production build (`npm run build`) | **PASS** | 19/19 routes |
 
 ## Gate 7 — Regression and production readiness
@@ -117,7 +117,7 @@ the owner after deploy**, not a code defect.
 | --- | --- |
 | Worker name | `bloomcore-technologies-page` |
 | Entry | `.open-next/worker.js` (OpenNext) |
-| Compatibility date/flags | `2026-11-10`, `nodejs_compat`, `global_fetch_strictly_public` |
+| Compatibility date/flags | `2026-11-10`, `nodejs_compat`, `global_fetch_strictly_public`, `no_handle_cross_request_promise_resolution` (opt-out for OpenNext request-scoped promises; fixes intermittent 500s) |
 | Assets binding | `.open-next/assets` → `ASSETS` |
 | D1 binding | `LEADS_DB` → `bloomcore-leads-prod` |
 | Migrations dir | `migrations` |

@@ -3,7 +3,16 @@
   "main": ".open-next/worker.js",
   "name": "bloomcore-technologies-page",
   "compatibility_date": "2026-11-10",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // `handle_cross_request_promise_resolution` is on by default from
+  // 2024-10-14. OpenNext's request-scoped cache promise can be settled after
+  // its originating request ends, which that flag turns into a dropped promise
+  // and an intermittent 500 ("This promise was created by a request that has
+  // since ended"). Opting out restores the behaviour OpenNext 1.20 expects.
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public",
+    "no_handle_cross_request_promise_resolution"
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

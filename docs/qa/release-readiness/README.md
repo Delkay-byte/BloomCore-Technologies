@@ -38,6 +38,7 @@ defects, and investigating them uncovered a more serious one.
 | D-07 | P2 | `/contact` silently clipped its content at 320–430px: a 373px grid track inside a 280px container, hidden by `overflow: hidden`. |
 | D-08 | P3 | The homepage contact email overflowed at 320px. |
 | D-09 | P2 | Hero particles read as a still image without pointer input. |
+| D-10 | P2 | Quick-enquiry labels, typed text and dropdown options were unreadable in both themes — text came from `accent-contrast` while fields used a translucent accent field. |
 
 ### On the particle request specifically
 
@@ -68,11 +69,11 @@ feature.
 | Links identified and tested | **84** distinct |
 | Forms tested | 4 (quick enquiry, contact, chat composer, consent) |
 | Other interactive elements | menus, dropdown, theme toggle, back-to-top, cursor, particles |
-| Automated checks executed | **797** (274 route/SEO + 36 interaction + 15 motion + 19 Vesper + 64 magnetic + 140 responsive + 18 keyboard + 7 product CTA + 84 links + 140 unit) |
+| Automated checks executed | **867** (the 797 above + 70 new dark/light field-contrast checks) |
 | Failed checks | 0 |
 | Blocked checks | 1 (LinkedIn refuses automated access) |
-| Defects found | 9 |
-| Defects fixed | 9 |
+| Defects found | 10 |
+| Defects fixed | 10 |
 
 ## Known limitations
 
@@ -102,12 +103,12 @@ feature.
 | `seo-audit.md` | Complete SEO findings, page by page |
 | `accessibility-audit.md` | Keyboard and accessibility findings |
 | `responsive-audit.md` | Viewport-by-viewport results |
-| `defect-log.md` | All 9 defects, root causes, fixes, regression tests |
+| `defect-log.md` | All 10 defects, root causes, fixes, regression tests |
 | `release-checklist.md` | Final release gates and deployment config |
 | `test-results.md` | Commands executed and their real results |
 
 Raw machine-readable evidence: `qa-results.json`, `interaction-results.json`, `magnetic-coverage.json`,
-`responsive-results.json`, `keyboard-audit.json`, `link-audit.json`.
+`responsive-results.json`, `keyboard-audit.json`, `link-audit.json`, `field-contrast-results.json`.
 Screenshots: `assets/` and `assets/responsive/`.
 
 ## Reproduce
@@ -120,6 +121,7 @@ node scripts/qa/interaction-qa.mjs    http://localhost:3100
 node scripts/verify-interactions.mjs  http://localhost:3100
 node scripts/qa/magnetic-coverage.mjs http://localhost:3100
 node scripts/qa/product-cta-qa.mjs    http://localhost:3100
+node scripts/qa/field-contrast-qa.mjs http://localhost:3100
 node scripts/qa/responsive-audit.mjs  http://localhost:3100
 node scripts/qa/keyboard-audit.mjs    http://localhost:3100
 node scripts/qa/link-audit.mjs        http://localhost:3100

@@ -112,9 +112,9 @@ export function QuickEnquiry({ formType, sourcePage }: Props) {
 
   if (status === "success") {
     return (
-      <div className="mt-4 border-l-4 border-foreground bg-accent-strong/40 px-4 py-4" role="status">
-        <p className="text-[1rem] font-semibold text-accent-contrast">Enquiry received</p>
-        <p className="mt-1.5 text-[0.875rem] leading-6 text-accent-contrast/80">
+      <div className="mt-4 border-l-4 border-gold bg-surface-2 px-4 py-4" role="status">
+        <p className="text-[1rem] font-semibold text-foreground">Enquiry received</p>
+        <p className="mt-1.5 text-[0.875rem] leading-6 text-foreground-subtle">
           {notice} The team has been notified and will reply to {email}.
         </p>
       </div>
@@ -124,7 +124,7 @@ export function QuickEnquiry({ formType, sourcePage }: Props) {
   return (
     <form onSubmit={submit} noValidate className="mt-4 w-full">
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="text-[0.875rem] font-medium text-accent-contrast">
+        <label className="text-[0.875rem] font-medium text-foreground">
           Name
           <input
             name="fullName"
@@ -136,11 +136,11 @@ export function QuickEnquiry({ formType, sourcePage }: Props) {
               setErrors((current) => ({ ...current, fullName: "" }));
             }}
             aria-invalid={Boolean(errors.fullName)}
-            className="mt-1.5 h-12 w-full border border-accent-contrast/35 bg-accent-strong/35 px-3 text-[1rem] text-accent-contrast placeholder:text-accent-contrast/45 focus-visible:border-accent-contrast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-contrast"
+            className="field mt-1.5"
             placeholder="Your name"
           />
         </label>
-        <label className="text-[0.875rem] font-medium text-accent-contrast">
+        <label className="text-[0.875rem] font-medium text-foreground">
           Email
           <input
             name="email"
@@ -153,13 +153,13 @@ export function QuickEnquiry({ formType, sourcePage }: Props) {
               setErrors((current) => ({ ...current, email: "" }));
             }}
             aria-invalid={Boolean(errors.email)}
-            className="mt-1.5 h-12 w-full border border-accent-contrast/35 bg-accent-strong/35 px-3 text-[1rem] text-accent-contrast placeholder:text-accent-contrast/45 focus-visible:border-accent-contrast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-contrast"
+            className="field mt-1.5"
             placeholder="name@example.com"
           />
         </label>
       </div>
 
-      <label className="mt-3 block text-[0.875rem] font-medium text-accent-contrast">
+      <label className="mt-3 block text-[0.875rem] font-medium text-foreground">
         What is the work that needs to happen?
         <textarea
           name="message"
@@ -171,7 +171,7 @@ export function QuickEnquiry({ formType, sourcePage }: Props) {
             setErrors((current) => ({ ...current, message: "" }));
           }}
           aria-invalid={Boolean(errors.message)}
-          className="mt-1.5 w-full resize-y border border-accent-contrast/35 bg-accent-strong/35 px-3 py-3 text-[1rem] text-accent-contrast placeholder:text-accent-contrast/45 focus-visible:border-accent-contrast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-contrast"
+          className="field mt-1.5"
           placeholder="A sentence is enough."
         />
       </label>
@@ -184,10 +184,10 @@ export function QuickEnquiry({ formType, sourcePage }: Props) {
           id="quick-enquiry-type"
           value={enquiryType}
           onChange={(event) => setEnquiryType(event.target.value)}
-          className="h-11 w-full max-w-full border border-accent-contrast/35 bg-accent-strong/35 px-3 text-[0.9375rem] text-accent-contrast focus-visible:border-accent-contrast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-contrast sm:w-auto"
+          className="field w-full max-w-full sm:w-auto"
         >
           {ENQUIRY_CATEGORIES.map((category) => (
-            <option key={category.id} value={category.id} className="text-foreground">
+            <option key={category.id} value={category.id}>
               {category.label}
             </option>
           ))}
@@ -212,11 +212,11 @@ export function QuickEnquiry({ formType, sourcePage }: Props) {
         </p>
       )}
       {notice && status === "error" && (
-        <p role="alert" className="mt-3 text-[0.875rem] leading-5 text-accent-contrast">
+        <p role="alert" className="mt-3 text-[0.875rem] leading-5 text-foreground">
           {notice}
         </p>
       )}
-      <p className="mt-3 text-[0.8125rem] leading-5 text-accent-contrast/70">
+      <p className="mt-3 text-[0.8125rem] leading-5 text-foreground-subtle">
         Your enquiry is sent securely and recorded so the team can respond. We do not add you to a
         mailing list.
       </p>
