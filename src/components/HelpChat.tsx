@@ -104,12 +104,34 @@ export function HelpChat() {
   const typingTimer = useRef<number | null>(null);
 
   useEffect(() => {
-    const showTimer = window.setTimeout(() => {
+    // The nudge sits above the mascot in the bottom-left corner. On a tall
+    // viewport it would cover the hero's primary CTA, so it waits until the
+    // reader has scrolled past the first screen. The mascot stays available.
+    let shown = false;
+    let showTimer = 0;
+    let pingTimer = 0;
+
+    const show = () => {
+      if (shown) return;
+      shown = true;
       setNudgeVisible(true);
       // A short attention ping on the mascot once the nudge has been seen.
-      window.setTimeout(() => setUnreadPing(true), 1400);
-    }, 2200);
-    return () => window.clearTimeout(showTimer);
+      pingTimer = window.setTimeout(() => setUnreadPing(true), 1400);
+      window.removeEventListener("scroll", onScroll);
+    };
+
+    const onScroll = () => {
+      if (window.scrollY > 320) show();
+    };
+
+    showTimer = window.setTimeout(onScroll, 2200);
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      window.clearTimeout(showTimer);
+      window.clearTimeout(pingTimer);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {

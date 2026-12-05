@@ -1,89 +1,97 @@
 @import "tailwindcss";
 
 /*
- * BloomCore design tokens.
- * Strictly monochrome: black, white and the neutral steps between them.
- * There is no chromatic accent. Contrast is carried by tonal inversion:
- * `--accent` is the dark field on a light ground, `--gold` is its inverse.
- * Surfaces are separated by tone; thin lines are reserved for functional
- * controls and the tile board.
+ * BloomCore design system — "Forest Signal".
+ *
+ * Forest LUXE palette (deep forest #08251D · forest green #123B2C · warm sand
+ * #D8C19A · burnished gold #B78B45) driven through a cinematic, modern-tech
+ * language: a deep-forest canvas with a faint signal grid and film grain,
+ * editorial display type with serif-italic accent words, liquid-glass pill
+ * actions, and dark-mode elevation built from layered surfaces, inner rim
+ * light and controlled falloff (3D soft realism).
+ *
+ * Direction is adapted from MotionSites "Agent Wave" (premium dark tech, huge
+ * display type, liquid-glass pills, restrained cinematic motion) with the
+ * "AXON" technical-particle signature used on the homepage hero.
+ *
+ * Token NAMES are preserved so every existing component keeps working; only
+ * the values and the art direction change. New utility classes are additive.
  */
 :root {
-  color-scheme: light;
-  --background: #f1f1f1;
-  --surface: #ffffff;
-  --surface-2: #f7f7f7;
-  --surface-3: #e9e9e9;
-  --foreground: #0a0a0a;
-  --foreground-subtle: #4a4a4a;
-  --foreground-faint: #6e6e6e;
-  --line: #dedede;
-  --line-strong: #bdbdbd;
-  --muted: #ededed;
-  --field: #ffffff;
-  --accent: #0a0a0a;
-  --accent-strong: #2b2b2b;
-  --accent-contrast: #ffffff;
-  --accent-soft: #ededed;
-  --accent-line: #c9c9c9;
-  --gold: #ffffff;
-  --gold-strong: #efefef;
-  --gold-soft: #ededed;
-  --gold-contrast: #0a0a0a;
-  --radius: 10px;
-  --type-display: var(--font-source-serif), Georgia, "Times New Roman", serif;
-  --type-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-}
-
-:root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #090909;
-  --surface: #111111;
-  --surface-2: #181818;
-  --surface-3: #222222;
-  --foreground: #f5f5f5;
-  --foreground-subtle: #b4b4b4;
-  --foreground-faint: #8c8c8c;
-  --line: #272727;
-  --line-strong: #3a3a3a;
-  --muted: #151515;
-  --field: #111111;
-  --accent: #f5f5f5;
-  --accent-strong: #ffffff;
-  --accent-contrast: #0a0a0a;
-  --accent-soft: #1e1e1e;
-  --accent-line: #3a3a3a;
-  --gold: #1c1c1c;
-  --gold-strong: #2a2a2a;
-  --gold-soft: #222222;
-  --gold-contrast: #f5f5f5;
+  /* Deep forest foundation — Deep Forest #08251D is the identity canvas */
+  --background: #08251d;
+  --surface: #0d3227;
+  --surface-2: #123b2c;
+  --surface-3: #1b4d3b;
+  --muted: #0a2c22;
+  --field: #0a2a21;
+
+  /* Warm sand text ramp */
+  --foreground: #f1e9d6;
+  --foreground-subtle: #c6bca2;
+  --foreground-faint: #948e78;
+
+  --line: #22473a;
+  --line-strong: #355c49;
+
+  /* Primary action fill — sand on the dark canvas */
+  --accent: #d8c19a;
+  --accent-strong: #ecdcb8;
+  --accent-contrast: #0a281e;
+  --accent-soft: rgba(216, 193, 154, 0.12);
+  --accent-line: #8a7b54;
+
+  /* Burnished gold #B78B45 — the single highlight accent */
+  --gold: #b78b45;
+  --gold-strong: #d1a24f;
+  --gold-soft: rgba(183, 139, 69, 0.18);
+  --gold-contrast: #1d1506;
+
+  --radius: 18px;
+  --type-display: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --type-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --type-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  /* Elevation: deep ambient drop + soft inner rim for soft realism. */
+  --shadow-lift: 0 30px 60px -30px rgba(2, 12, 9, 0.72), 0 8px 24px -12px rgba(2, 12, 9, 0.5);
+  --sheen: linear-gradient(180deg, rgba(241, 233, 214, 0.07), rgba(241, 233, 214, 0) 44%);
+  --rim: inset 0 1px 0 rgba(241, 233, 214, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  --grid-line: rgba(216, 193, 154, 0.055);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --background: #090909;
-    --surface: #111111;
-    --surface-2: #181818;
-    --surface-3: #222222;
-    --foreground: #f5f5f5;
-    --foreground-subtle: #b4b4b4;
-    --foreground-faint: #8c8c8c;
-    --line: #272727;
-    --line-strong: #3a3a3a;
-    --muted: #151515;
-    --field: #111111;
-    --accent: #f5f5f5;
-    --accent-strong: #ffffff;
-    --accent-contrast: #0a0a0a;
-    --accent-soft: #1e1e1e;
-    --accent-line: #3a3a3a;
-    --gold: #1c1c1c;
-    --gold-strong: #2a2a2a;
-    --gold-soft: #222222;
-    --gold-contrast: #f5f5f5;
-  }
+/* Explicit light theme — warm sand paper, not a cold inversion. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f1e9d6;
+  --surface: #fbf6ea;
+  --surface-2: #e9e0ca;
+  --surface-3: #ded2b7;
+  --muted: #eee6d3;
+  --field: #fffdf6;
+
+  --foreground: #0f2b21;
+  --foreground-subtle: #43574b;
+  --foreground-faint: #6f7d71;
+
+  --line: #d6cbb2;
+  --line-strong: #b6a887;
+
+  --accent: #123b2c;
+  --accent-strong: #0c2c21;
+  --accent-contrast: #f1e9d6;
+  --accent-soft: rgba(18, 59, 44, 0.08);
+  --accent-line: #7e9c8d;
+
+  --gold: #a2762a;
+  --gold-strong: #8a6119;
+  --gold-soft: rgba(168, 123, 46, 0.14);
+  --gold-contrast: #fffdf6;
+
+  --shadow-lift: 0 26px 50px -28px rgba(43, 35, 16, 0.28);
+  --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 44%);
+  --rim: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(43, 35, 16, 0.06);
+  --grid-line: rgba(18, 59, 44, 0.05);
 }
 
 @theme inline {
@@ -113,6 +121,7 @@
   --radius-tile: var(--radius);
   --font-sans: var(--type-sans);
   --font-display: var(--type-display);
+  --font-mono: var(--type-mono);
 }
 
 * {
@@ -121,88 +130,201 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 104px;
 }
 
 body {
+  position: relative;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--type-sans);
   font-size: 1.0625rem;
   line-height: 1.6;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "ss01" 1;
+  text-rendering: optimizeLegibility;
+  /* Deep-forest canvas: a warm gold horizon glow over a faint signal grid,
+     finished with a vignette so display type reads as the hero. */
+  background-image:
+    radial-gradient(1200px 560px at 50% -14%, rgba(183, 139, 69, 0.14), transparent 60%),
+    linear-gradient(180deg, transparent 0%, rgba(4, 20, 15, 0.55) 100%),
+    repeating-linear-gradient(0deg, var(--grid-line) 0 1px, transparent 1px 88px),
+    repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 88px);
+  background-attachment: fixed;
+}
+
+:root[data-theme="light"] body {
+  background-image:
+    radial-gradient(1200px 560px at 50% -14%, rgba(162, 118, 42, 0.1), transparent 60%),
+    repeating-linear-gradient(0deg, var(--grid-line) 0 1px, transparent 1px 88px),
+    repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 88px);
+}
+
+/* ---- Hero veil: keeps bottom-anchored type legible over the particle stage.
+   The dark variant is the cinematic forest falloff; the light variant fades
+   the same stage into warm paper so the theme's dark text keeps contrast. */
+.hero-veil {
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    rgba(8, 37, 29, 0) 35%,
+    rgba(8, 37, 29, 0.55) 100%
+  );
+}
+
+.hero-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 37, 29, 0) 0%,
+    rgba(8, 37, 29, 0.72) 45%,
+    rgba(8, 37, 29, 0.92) 100%
+  );
+}
+
+:root[data-theme="light"] .hero-veil {
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    rgba(241, 233, 214, 0) 35%,
+    rgba(241, 233, 214, 0.42) 100%
+  );
+}
+
+:root[data-theme="light"] .hero-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(241, 233, 214, 0) 0%,
+    rgba(241, 233, 214, 0.62) 45%,
+    rgba(241, 233, 214, 0.9) 100%
+  );
+}
+
+/* Native cursor stays available where hiding it would hurt. */
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  cursor: text;
+}
+
+a,
+button,
+[role="button"],
+summary,
+label {
+  cursor: pointer;
 }
 
 ::selection {
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--gold);
+  color: var(--gold-contrast);
 }
 
 :focus-visible {
-  outline: 2px solid var(--foreground);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
-/* Type roles. The display face is used for statements, never for UI labels. */
+/* ---- Type roles ---- */
 .font-display {
   font-family: var(--type-display);
+}
+
+.font-mono,
+.mono {
+  font-family: var(--type-mono);
 }
 
 .display,
 .h1 {
   font-family: var(--type-display);
-  font-weight: 400;
-  line-height: 0.98;
+  font-weight: 500;
+  line-height: 0.96;
   letter-spacing: -0.022em;
   text-wrap: balance;
 }
 
 .display {
-  font-size: clamp(2.9rem, 5.4vw, 5.4rem);
+  font-size: clamp(3.1rem, 7vw, 6.8rem);
 }
 
 .h1 {
-  font-size: clamp(2.3rem, 4.4vw, 4.2rem);
+  font-size: clamp(2.5rem, 5vw, 4.6rem);
 }
 
 .h2 {
   font-family: var(--type-display);
-  font-size: clamp(1.75rem, 2.6vw, 2.6rem);
-  font-weight: 400;
-  line-height: 1.04;
+  font-size: clamp(1.95rem, 3.5vw, 3.15rem);
+  font-weight: 500;
+  line-height: 1.03;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .h3 {
-  font-family: var(--type-sans);
-  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  font-size: clamp(1.15rem, 1.5vw, 1.42rem);
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
 }
 
 .lead {
-  font-size: clamp(1.05rem, 1.25vw, 1.2rem);
-  line-height: 1.6;
-  letter-spacing: -0.006em;
+  font-size: clamp(1.08rem, 1.5vw, 1.34rem);
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  font-weight: 400;
 }
 
 .body-copy {
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.72;
 }
 
 .small-copy {
-  font-size: 0.875rem;
-  line-height: 1.55;
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
-/* Reading measure. Keeps prose from running the full desktop width. */
 .measure {
-  max-width: 68ch;
+  max-width: 66ch;
+}
+
+/* Serif-italic accent word inside a display headline (Agent Wave move). */
+.display-accent {
+  font-family: var(--type-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: -0.015em;
+}
+
+/* Micro-label — the instrument-panel eyebrow. Used sparingly. */
+.label {
+  font-family: var(--type-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Editorial section index — `// 02` before a heading. */
+.section-index {
+  font-family: var(--type-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.section-index::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
 }
 
 .link-quiet {
@@ -214,41 +336,587 @@ body {
 
 .link-quiet:hover {
   text-decoration-thickness: 2px;
+  color: var(--gold);
 }
 
-/* Frame and rhythm. */
+/* ---- Frame and rhythm ---- */
 .page-frame {
   width: 100%;
   max-width: 1480px;
   margin-inline: auto;
-  padding-inline: 16px;
+  padding-inline: 20px;
 }
 
 @media (min-width: 640px) {
   .page-frame {
-    padding-inline: 24px;
+    padding-inline: 28px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .page-frame {
+    padding-inline: 40px;
   }
 }
 
 .section-pad {
-  padding-block: clamp(72px, 8vw, 120px);
+  padding-block: clamp(76px, 9vw, 132px);
 }
 
 .section-pad-sm {
-  padding-block: clamp(52px, 5.5vw, 80px);
+  padding-block: clamp(58px, 6vw, 96px);
 }
 
-/* Functional field. */
+/* ---- Surfaces: elevation and soft realism ---- */
+.elev {
+  position: relative;
+  box-shadow: var(--shadow-lift);
+}
+
+.elev::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--sheen);
+  box-shadow: var(--rim);
+}
+
+/* 3D soft-realism panel: layered depth with a top rim light and falloff. */
+.elev-3d {
+  position: relative;
+  box-shadow: var(--shadow-lift);
+  background:
+    linear-gradient(180deg, rgba(241, 233, 214, 0.05), rgba(241, 233, 214, 0) 38%),
+    var(--surface);
+  border: 1px solid var(--line-strong);
+  transform: translateZ(0);
+}
+
+.elev-3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 0 rgba(241, 233, 214, 0.16),
+    inset 0 -18px 40px -24px rgba(0, 0, 0, 0.55),
+    inset 0 24px 48px -32px rgba(216, 193, 154, 0.22);
+}
+
+:root[data-theme="light"] .elev-3d {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 40%),
+    var(--surface);
+  border-color: var(--line);
+}
+
+:root[data-theme="light"] .elev-3d::before {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -18px 40px -28px rgba(43, 35, 16, 0.12);
+}
+
+/* Liquid glass — MotionSites recipe: gradient hairline rim, no border. */
+.glass {
+  position: relative;
+  border: none;
+  background: rgba(9, 38, 30, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.3px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(241, 233, 214, 0.42) 0%,
+    rgba(241, 233, 214, 0.12) 20%,
+    rgba(241, 233, 214, 0) 42%,
+    rgba(241, 233, 214, 0) 58%,
+    rgba(241, 233, 214, 0.12) 80%,
+    rgba(241, 233, 214, 0.42) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+:root[data-theme="light"] .glass {
+  background: rgba(251, 246, 234, 0.74);
+}
+
+:root[data-theme="light"] .glass::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.25) 20%,
+    rgba(255, 255, 255, 0) 42%,
+    rgba(255, 255, 255, 0) 58%,
+    rgba(255, 255, 255, 0.25) 80%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--surface);
+  }
+}
+
+/* Navbar glass — a calmer floating bar (bottom hairline, no rim). */
+.glass-bar {
+  background: rgba(7, 30, 23, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    inset 0 -1px 0 var(--line),
+    0 18px 40px -22px rgba(2, 12, 9, 0.7);
+}
+
+:root[data-theme="light"] .glass-bar {
+  background: rgba(251, 246, 234, 0.82);
+  box-shadow:
+    inset 0 -1px 0 var(--line),
+    0 18px 40px -24px rgba(43, 35, 16, 0.2);
+}
+
+/* A hairline gold seam for the one highlighted edge of a section. */
+.gold-seam {
+  position: relative;
+  overflow: hidden;
+}
+
+.gold-seam::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.7;
+  z-index: 1;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* ---- Film grain: unifies surfaces and kills banding (MotionSites) ----
+   Two uses: a decorative overlay stretched across a section, and a texture
+   applied to a card that is itself interactive (the enquiry desk).
+
+   Overlays are empty, aria-hidden divs; they must never take pointer events or
+   they swallow every click in the area they cover. Raised panels (`.elev-3d`)
+   carry real content and keep their own pointer handling, so their fields and
+   buttons stay usable. Written as two plain rules rather than `:has()` so a
+   browser without `:has()` support can never fall back to swallowing clicks. */
+.grain {
+  pointer-events: none;
+}
+
+.grain.elev-3d {
+  pointer-events: auto;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Liquid-metal / glass pill buttons (Agent Wave) ---- */
+.btn-shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: linear-gradient(
+    115deg,
+    transparent 22%,
+    rgba(255, 255, 255, 0.42) 48%,
+    transparent 74%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.btn-shine:hover::after,
+.btn-shine:focus-visible::after {
+  transform: translateX(130%);
+}
+
+/* ---- Floating navigation pills (Agent Wave liquid-metal language) ---- */
+.nav-pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: 1px solid rgba(216, 193, 154, 0.26);
+  background: linear-gradient(
+    105deg,
+    rgba(216, 193, 154, 0.12) 0%,
+    rgba(216, 193, 154, 0.05) 48%,
+    rgba(216, 193, 154, 0.15) 100%
+  );
+  color: var(--foreground-subtle);
+  font-family: var(--type-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.nav-pill::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+
+.nav-pill:hover::after,
+.nav-pill:focus-visible::after {
+  transform: translateX(120%);
+}
+
+.nav-pill:hover,
+.nav-pill:focus-visible {
+  color: var(--foreground);
+  border-color: rgba(241, 233, 214, 0.6);
+  box-shadow: 0 0 22px rgba(183, 139, 69, 0.2);
+}
+
+.nav-pill[data-active="true"] {
+  color: var(--foreground);
+  border-color: rgba(183, 139, 69, 0.7);
+  box-shadow:
+    0 0 0 1px rgba(183, 139, 69, 0.25),
+    0 0 26px rgba(183, 139, 69, 0.28);
+}
+
+:root[data-theme="light"] .nav-pill {
+  border-color: rgba(18, 59, 44, 0.28);
+  background: linear-gradient(
+    105deg,
+    rgba(255, 253, 246, 0.72) 0%,
+    rgba(18, 59, 44, 0.05) 52%,
+    rgba(255, 253, 246, 0.66) 100%
+  );
+  color: var(--foreground-subtle);
+}
+
+:root[data-theme="light"] .nav-pill:hover,
+:root[data-theme="light"] .nav-pill:focus-visible {
+  border-color: rgba(18, 59, 44, 0.6);
+  box-shadow: 0 0 22px rgba(18, 59, 44, 0.12);
+}
+
+:root[data-theme="light"] .nav-pill[data-active="true"] {
+  border-color: rgba(162, 118, 42, 0.8);
+  box-shadow:
+    0 0 0 1px rgba(162, 118, 42, 0.25),
+    0 0 26px rgba(162, 118, 42, 0.18);
+}
+
+/* ---- High-contrast pointer system (desktop fine pointers only) ----
+
+   The native pointer is retired ONLY once the custom layers have mounted
+   (`html.bloom-cursor-active`, added by CursorAura after a successful init).
+   If the component never mounts, every cursor rule below never applies and
+   the OS pointer remains fully usable.
+
+   Text entry, form controls and reading copy keep the native I-beam, and text
+   selection is never blocked. */
+html.bloom-cursor-active body,
+html.bloom-cursor-active body * {
+  cursor: none;
+}
+
+html.bloom-cursor-active
+  :is(
+    input,
+    textarea,
+    select,
+    [contenteditable="true"],
+    [data-cursor="text"],
+    p,
+    li,
+    dd,
+    dt,
+    blockquote,
+    figcaption,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    td,
+    th,
+    .prose p,
+    .prose li,
+    article p,
+    article li,
+    article h2,
+    article h3,
+    code,
+    pre
+  ) {
+  cursor: text !important;
+}
+
+html.bloom-cursor-active :is(a, button, [role="button"], summary, label) {
+  cursor: pointer !important;
+}
+
+/* Layer 1 — central dot: solid core in the theme colour, wrapped in the
+   opposing colour so it stays visible on light AND dark backgrounds. */
+.bloom-cursor-dot {
+  background: #efe6d2;
+  border: 2px solid #08251d;
+  box-shadow:
+    0 0 0 1px rgba(255, 253, 246, 0.6),
+    0 3px 12px rgba(2, 12, 9, 0.55);
+  transition:
+    opacity 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+  will-change: transform;
+}
+
+:root[data-theme="light"] .bloom-cursor-dot {
+  background: #0f2b21;
+  border-color: #fffdf6;
+  box-shadow:
+    0 0 0 1px rgba(15, 43, 33, 0.5),
+    0 3px 12px rgba(43, 35, 16, 0.35);
+}
+
+/* Layer 2 — outer ring: opposing-contrast double rim. */
+.bloom-cursor-ring {
+  border: 2px solid rgba(241, 233, 214, 0.95);
+  background: rgba(216, 193, 154, 0.07);
+  box-shadow:
+    0 0 0 1.5px rgba(8, 37, 29, 0.62),
+    0 8px 22px rgba(2, 12, 9, 0.45);
+  transition:
+    opacity 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+  will-change: transform;
+}
+
+:root[data-theme="light"] .bloom-cursor-ring {
+  border-color: #123b2c;
+  background: rgba(255, 253, 246, 0.16);
+  box-shadow:
+    0 0 0 1.5px rgba(255, 253, 246, 0.95),
+    0 8px 22px rgba(43, 35, 16, 0.22);
+}
+
+/* Hover feedback — the ring fills gold and the pair tightens. */
+.bloom-cursor-ring[data-state="active"] {
+  border-color: var(--gold-strong);
+  background: var(--gold-soft);
+  box-shadow:
+    0 0 0 1.5px rgba(255, 253, 246, 0.85),
+    0 10px 28px rgba(183, 139, 69, 0.35);
+}
+
+.bloom-cursor-dot[data-state="active"] {
+  background: var(--gold);
+}
+
+.bloom-cursor-dot[data-state="down"] {
+  background: var(--gold-strong);
+}
+
+/* Layer 3 — halo: keeps the pointer findable across mixed light/dark edges. */
+.bloom-cursor-halo {
+  background: radial-gradient(
+    circle,
+    rgba(216, 193, 154, 0.22) 0%,
+    rgba(216, 193, 154, 0.1) 42%,
+    rgba(216, 193, 154, 0) 72%
+  );
+  transition: opacity 220ms ease;
+  will-change: transform;
+}
+
+:root[data-theme="light"] .bloom-cursor-halo {
+  background: radial-gradient(
+    circle,
+    rgba(15, 43, 33, 0.16) 0%,
+    rgba(15, 43, 33, 0.08) 42%,
+    rgba(15, 43, 33, 0) 72%
+  );
+}
+
+@media (hover: none), (pointer: coarse) {
+  .bloom-cursor-dot,
+  .bloom-cursor-ring,
+  .bloom-cursor-halo {
+    display: none;
+  }
+}
+
+/* ---- Cursor spotlight zones ---- */
+[data-spotlight] {
+  position: relative;
+}
+
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--spot-o, 0);
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(183, 139, 69, 0.1),
+    transparent 70%
+  );
+  transition: opacity 400ms ease;
+}
+
+/* ---- Kinetic type reveal ---- */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.reveal-line > span {
+  display: block;
+  transform: translateY(105%);
+  opacity: 0;
+  animation: reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes reveal-up {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Staggered blur-rise entrance (MotionSites fail-safe choreography).
+   fill-mode both keeps elements hidden only while their delay runs; if
+   animations never run, everything stays visible. */
+@keyframes blur-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.blur-rise {
+  animation: blur-rise 0.92s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fade-rise {
+  animation: fade-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Live signal ticker */
+.ticker-mask {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+.ticker-track {
+  display: inline-flex;
+  gap: 3rem;
+  white-space: nowrap;
+  animation: ticker 40s linear infinite;
+  will-change: transform;
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---- Functional field ---- */
 .field {
   width: 100%;
   min-height: 3.25rem;
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
+  border-radius: 12px;
   background: var(--field);
   color: var(--foreground);
-  padding: 0.8rem 1rem;
+  padding: 0.85rem 1.05rem;
   font-size: 1rem;
-  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
 
 .field::placeholder {
@@ -260,9 +928,9 @@ body {
 }
 
 .field:focus-visible {
-  outline: 2px solid var(--foreground);
-  outline-offset: 2px;
-  border-color: var(--foreground);
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
 }
 
 textarea.field {
@@ -270,30 +938,20 @@ textarea.field {
   resize: vertical;
 }
 
-/* Theme-toggle icon follows the active scheme. */
+/* ---- Theme toggle icon ---- */
 .theme-icon-sun {
   display: none;
 }
 
-:root[data-theme="dark"] .theme-icon-sun {
+:root[data-theme="light"] .theme-icon-sun {
   display: block;
 }
 
-:root[data-theme="dark"] .theme-icon-moon {
+:root[data-theme="light"] .theme-icon-moon {
   display: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-icon-sun {
-    display: block;
-  }
-
-  :root:not([data-theme="light"]) .theme-icon-moon {
-    display: none;
-  }
-}
-
-/* Hero entrance choreography. */
+/* ---- Hero entrance choreography (kept names) ---- */
 @keyframes hero-rise {
   from {
     opacity: 0;
@@ -325,7 +983,7 @@ textarea.field {
   animation-delay: 300ms;
 }
 
-/* Assistant panel entrance. */
+/* ---- Assistant (chatbot) animation names preserved exactly ---- */
 @keyframes bc-panel-in {
   from {
     opacity: 0;
@@ -358,8 +1016,6 @@ textarea.field {
   animation: bc-typing 1.1s ease-in-out infinite;
 }
 
-/* Floating assistant mascot — parked bottom-left so the back-to-top control on
-   the right stays reachable. Idle float, hover wiggle, nudge and panel entrances. */
 @keyframes bc-mascot-float {
   100% {
     transform: translateY(-3px);
@@ -422,7 +1078,7 @@ textarea.field {
   animation: bc-ping-ring 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
-/* Carousel stage. */
+/* ---- 3D stage skeleton (kept) ---- */
 @keyframes carousel-pulse {
   0%,
   100% {
@@ -442,10 +1098,11 @@ textarea.field {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(216, 193, 154, 0.06);
   animation: carousel-pulse 1.8s ease-in-out infinite;
 }
 
+/* ---- Reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -456,7 +1113,8 @@ textarea.field {
   .carousel-skeleton::after,
   .bc-mascot-float,
   .bc-nudge-in,
-  .bc-ping-ring {
+  .bc-ping-ring,
+  .ticker-track {
     animation: none;
   }
 
@@ -465,7 +1123,21 @@ textarea.field {
     animation: none;
   }
 
-  .hero-rise {
+  .hero-rise,
+  .reveal-line > span,
+  .fade-rise,
+  .blur-rise {
     animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  [data-spotlight]::after {
+    display: none;
+  }
+
+  .btn-shine::after {
+    display: none;
   }
 }

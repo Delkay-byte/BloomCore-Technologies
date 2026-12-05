@@ -19,7 +19,7 @@ function BrandLockup() {
     <Link
       href="/"
       aria-label={`${BRAND.name} — home`}
-      className="inline-flex shrink-0 items-center rounded-[6px] bg-[#0a0a0a] px-2.5 py-1.5"
+      className="inline-flex shrink-0 items-center rounded-[12px] bg-[#08251d] px-2.5 py-1.5 ring-1 ring-white/10 transition-shadow duration-200 hover:shadow-[0_10px_30px_-14px_rgba(183,139,69,0.5)]"
     >
       <Image
         src={logo}
@@ -62,7 +62,7 @@ function DesktopNav() {
 
   return (
     <nav aria-label="Primary" className="hidden lg:block">
-      <ul className="flex items-center gap-6 xl:gap-8">
+      <ul className="flex items-center gap-1.5 xl:gap-2">
         {NAVIGATION.filter((item) => item.href !== ROUTES.home).map((item) => {
           const isActive = pathname.startsWith(item.href);
 
@@ -91,12 +91,8 @@ function DesktopNav() {
                     const opened = { label: item.label, path: pathname };
                     setOpenMenu(event.detail === 0 && isOpen ? null : opened);
                   }}
-                  className={cn(
-                    "flex items-center gap-1.5 py-2 text-[0.9375rem] font-semibold transition-colors",
-                    isActive || isOpen
-                      ? "text-foreground"
-                      : "text-foreground-subtle hover:text-foreground",
-                  )}
+                  className="nav-pill"
+                  data-active={isActive || isOpen ? "true" : "false"}
                 >
                   {item.label}
                   <svg
@@ -118,15 +114,15 @@ function DesktopNav() {
                 </button>
                 {isOpen && (
                   <div className="absolute top-full left-0 z-50 w-[19rem] pt-3">
-                    <ul className="overflow-hidden rounded-[var(--radius)] border border-line bg-surface p-2 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.28)]">
+                    <ul className="glass elev overflow-hidden rounded-[12px] p-2">
                       <li>
                         <Link
                           href={item.href}
                           onClick={() => setOpenMenu(null)}
-                          className="flex items-center justify-between rounded-[6px] px-3 py-2.5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:bg-surface-2"
+                          className="flex items-center justify-between rounded-[8px] px-3 py-2.5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:bg-white/5"
                         >
                           All products
-                          <span aria-hidden="true">→</span>
+                          <span aria-hidden="true" className="text-gold">→</span>
                         </Link>
                       </li>
                       {item.children.map((child) => {
@@ -137,8 +133,8 @@ function DesktopNav() {
                               href={child.href}
                               onClick={() => setOpenMenu(null)}
                               className={cn(
-                                "block rounded-[6px] px-3 py-2.5 transition-colors hover:bg-surface-2",
-                                pathname === child.href ? "bg-surface-2" : "",
+                                "block rounded-[8px] px-3 py-2.5 transition-colors hover:bg-white/5",
+                                pathname === child.href ? "bg-white/5" : "",
                               )}
                             >
                               <span className="flex items-center justify-between gap-3 text-[0.9375rem] font-semibold text-foreground">
@@ -166,15 +162,10 @@ function DesktopNav() {
               <Link
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={cn(
-                  "relative py-2 text-[0.9375rem] font-semibold transition-colors",
-                  isActive ? "text-foreground" : "text-foreground-subtle hover:text-foreground",
-                )}
+                className="nav-pill"
+                data-active={isActive ? "true" : "false"}
               >
                 {item.label}
-                {isActive && (
-                  <span aria-hidden="true" className="absolute -bottom-0.5 left-0 h-0.5 w-full bg-foreground" />
-                )}
               </Link>
             </li>
           );
@@ -246,7 +237,7 @@ function MobileNav() {
         aria-controls="mobile-navigation"
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         onClick={() => setOpenPath(open ? null : pathname)}
-        className="flex h-11 w-11 items-center justify-center rounded-[7px] border border-line text-foreground transition-colors hover:bg-surface-2 active:translate-y-px"
+        className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-line-strong/70 text-foreground transition-colors hover:bg-surface-2 active:translate-y-px"
       >
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           {open ? (
@@ -262,12 +253,16 @@ function MobileNav() {
           initial={reduceMotion ? false : { opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-0 top-[76px] h-[calc(100dvh-76px)] bg-accent text-accent-contrast"
+          className="fixed inset-x-0 top-[80px] h-[calc(100dvh-80px)] overflow-hidden bg-background/95 text-foreground backdrop-blur-xl"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[280px] bg-[radial-gradient(600px_280px_at_50%_-10%,rgba(183,139,69,0.18),transparent_70%)]"
+          />
           <div
             id="mobile-navigation"
             ref={panelRef}
-            className="h-full overflow-y-auto overscroll-contain px-5 py-8 sm:px-8"
+            className="relative h-full overflow-y-auto overscroll-contain px-5 py-8 sm:px-8"
           >
             <nav aria-label="Mobile">
               <ul className="flex flex-col gap-1">
@@ -275,14 +270,14 @@ function MobileNav() {
                   const isActive =
                     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                   return (
-                    <li key={item.href} className="border-b border-white/10">
+                    <li key={item.href} className="border-b border-line/60">
                       <Link
                         href={item.href}
                         aria-current={isActive ? "page" : undefined}
                         onClick={() => setOpenPath(null)}
                         className={cn(
                           "flex items-center justify-between py-3 font-display text-[2.4rem] leading-none transition-colors",
-                          isActive ? "text-gold" : "text-accent-contrast hover:text-gold",
+                          isActive ? "text-gold" : "text-foreground hover:text-gold",
                         )}
                       >
                         {item.label}
@@ -299,11 +294,11 @@ function MobileNav() {
                                   "flex items-center justify-between gap-3 py-1.5 text-[0.9375rem] font-medium transition-colors",
                                   pathname === child.href
                                     ? "text-gold"
-                                    : "text-accent-contrast/70 hover:text-accent-contrast",
+                                    : "text-foreground-subtle hover:text-foreground",
                                 )}
                               >
                                 {child.label}
-                                <span className="text-[0.75rem] text-accent-contrast/45">
+                                <span className="text-[0.75rem] text-foreground-faint">
                                   {PRODUCT_PATHS[child.href]?.statusLabel}
                                 </span>
                               </Link>
@@ -317,28 +312,28 @@ function MobileNav() {
               </ul>
             </nav>
 
-            <div className="mt-8 rounded-[var(--radius)] bg-gold p-5 text-gold-contrast">
-              <p className="font-display text-[1.9rem] leading-none">
+            <div className="gold-seam mt-8 rounded-[16px] bg-surface-2 p-5">
+              <p className="font-display text-[1.9rem] leading-none text-foreground">
                 Have a project in mind?
               </p>
-              <p className="mt-2 text-[0.9375rem] leading-6">
+              <p className="mt-2 text-[0.9375rem] leading-6 text-foreground-subtle">
                 Tell us what the work needs to do. We will say plainly whether it is work we can
                 take on.
               </p>
               <Link
                 href={ROUTES.contact}
                 onClick={() => setOpenPath(null)}
-                className="mt-4 inline-flex h-11 items-center rounded-[7px] bg-accent px-5 text-[0.9375rem] font-semibold text-accent-contrast"
+                className="mt-4 inline-flex h-11 items-center rounded-full bg-accent px-5 text-[0.9375rem] font-semibold text-accent-contrast transition-colors hover:bg-accent-strong"
               >
                 Start a project
               </Link>
             </div>
 
-            <div className="mt-6 flex items-center justify-between text-[0.875rem] text-accent-contrast/60">
-              <a href="mailto:bloomcoretechnologies@gmail.com" className="hover:text-accent-contrast">
+            <div className="mt-6 flex items-center justify-between text-[0.875rem] text-foreground-subtle">
+              <a href="mailto:bloomcoretechnologies@gmail.com" className="hover:text-foreground">
                 Email
               </a>
-              <a href="tel:0240064668" className="hover:text-accent-contrast">
+              <a href="tel:0240064668" className="hover:text-foreground">
                 0240064668
               </a>
             </div>
@@ -350,15 +345,41 @@ function MobileNav() {
 }
 
 export function Header() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 24);
+        ticking = false;
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-background">
-      <div className="page-frame flex h-[76px] items-center justify-between gap-4">
-        <BrandLockup />
-        <div className="flex items-center gap-3 xl:gap-6">
-          <DesktopNav />
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter,padding] duration-300",
+        scrolled ? "glass-bar py-2" : "bg-transparent py-3 lg:py-5",
+      )}
+    >
+      {/* Agent Wave composition: 3-column floating bar — mark left, pill nav
+          centred, actions right. */}
+      <div className="page-frame grid grid-cols-[1fr_auto] items-center gap-3 lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
+        <div className="justify-self-start">
+          <BrandLockup />
+        </div>
+        <DesktopNav />
+        <div className="flex items-center justify-self-end gap-2">
           <Link
             href={ROUTES.contact}
-            className="hidden h-11 items-center rounded-[7px] bg-accent px-5 text-[0.9375rem] font-semibold text-accent-contrast transition-colors hover:bg-accent-strong active:translate-y-px xl:inline-flex"
+            className="btn-shine hidden h-10 items-center rounded-[9px] bg-accent px-4 text-[0.875rem] font-semibold text-accent-contrast shadow-[0_14px_30px_-16px_rgba(183,139,69,0.7)] transition-colors hover:bg-accent-strong lg:inline-flex"
           >
             Start a project
           </Link>

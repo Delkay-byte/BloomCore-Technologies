@@ -2,22 +2,22 @@
 
 type Ctx = CanvasRenderingContext2D;
 
-/** Neutral palette. The stage is strictly monochrome; no chromatic accent. */
+/** Forest LUXE palette: warm paper panels on a deep-forest field. */
 const C = {
-  paper: "#ffffff",
-  paper2: "#f5f5f5",
-  paper3: "#e9e9e9",
-  ink: "#0a0a0a",
-  soft: "#4a4a4a",
-  faint: "#6e6e6e",
-  line: "#dedede",
-  field: "#0a0a0a",
-  fieldDeep: "#000000",
-  fieldMid: "#141414",
-  tint: "#ececec",
-  mark: "#d4d4d4",
-  markSoft: "#ececec",
-  onField: "#ffffff",
+  paper: "#fbf6ea",
+  paper2: "#efe8d6",
+  paper3: "#e2d9c2",
+  ink: "#0f2b21",
+  soft: "#43574b",
+  faint: "#6b7b6f",
+  line: "#d9cfb8",
+  field: "#08251d",
+  fieldDeep: "#061b15",
+  fieldMid: "#0b2c22",
+  tint: "#eae2ce",
+  mark: "#d8c19a",
+  markSoft: "#efe8d6",
+  onField: "#efe6d2",
 };
 
 function roundRect(ctx: Ctx, x: number, y: number, w: number, h: number, r: number) {
@@ -57,10 +57,10 @@ function drawChrome(ctx: Ctx, product: StageProduct, w: number, s: number, dark 
   ctx.stroke();
 
   text(ctx, product.name, 62 * s, 35 * s, 17 * s, C.onField, 700);
-  text(ctx, product.panelMeta, 62 * s, 50 * s, 11.5 * s, "rgba(255,255,255,0.62)", 500);
+  text(ctx, product.panelMeta, 62 * s, 50 * s, 11.5 * s, "rgba(239,230,210,0.62)", 500);
 
-  const statusBg = product.status === "live" ? C.mark : "rgba(255,255,255,0.1)";
-  const statusColor = product.status === "live" ? "#0a0a0a" : C.onField;
+  const statusBg = product.status === "live" ? "#c89b55" : "rgba(239,230,210,0.12)";
+  const statusColor = product.status === "live" ? "#1d1506" : C.onField;
   ctx.font = `600 ${12 * s}px Inter, sans-serif`;
   const label = product.statusLabel;
   const pw = ctx.measureText(label).width + 22 * s;
@@ -68,7 +68,7 @@ function drawChrome(ctx: Ctx, product: StageProduct, w: number, s: number, dark 
   ctx.fillStyle = statusBg;
   ctx.fill();
   if (product.status !== "live") {
-    ctx.strokeStyle = "rgba(255,255,255,0.26)";
+    ctx.strokeStyle = "rgba(239,230,210,0.3)";
     ctx.lineWidth = 1;
     ctx.stroke();
   }
@@ -89,17 +89,17 @@ function drawSidebar(
   const width = 280 * s;
   ctx.fillStyle = dark ? C.fieldMid : C.paper2;
   ctx.fillRect(0, top, width, h - top);
-  ctx.fillStyle = dark ? "rgba(255,255,255,0.1)" : C.line;
+  ctx.fillStyle = dark ? "rgba(239,230,210,0.12)" : C.line;
   ctx.fillRect(width - 1, top, 1, h - top);
 
-  text(ctx, "Workspace", 28 * s, top + 40 * s, 11.5 * s, dark ? "rgba(255,255,255,0.5)" : C.faint, 600);
+  text(ctx, "Workspace", 28 * s, top + 40 * s, 11.5 * s, dark ? "rgba(239,230,210,0.5)" : C.faint, 600);
 
   let y = top + 54 * s;
   for (const item of nav) {
     const isActive = item === active;
     if (isActive) {
       roundRect(ctx, 14 * s, y, width - 28 * s, 40 * s, 7 * s);
-      ctx.fillStyle = dark ? C.mark : C.field;
+      ctx.fillStyle = dark ? "#c89b55" : C.field;
       ctx.fill();
     }
     text(
@@ -108,7 +108,7 @@ function drawSidebar(
       (isActive ? 28 : 24) * s,
       y + 26 * s,
       14.5 * s,
-      isActive ? (dark ? "#0a0a0a" : C.onField) : dark ? "rgba(255,255,255,0.68)" : C.soft,
+      isActive ? (dark ? "#1d1506" : C.onField) : dark ? "rgba(239,230,210,0.68)" : C.soft,
       isActive ? 700 : 500,
     );
     y += 46 * s;
@@ -125,7 +125,7 @@ function drawSidebar(
     24 * s,
     footY + 4 * s,
     11 * s,
-    dark ? "rgba(255,255,255,0.42)" : C.faint,
+    dark ? "rgba(239,230,210,0.42)" : C.faint,
     500,
   );
   text(
@@ -134,7 +134,7 @@ function drawSidebar(
     24 * s,
     footY + 22 * s,
     11 * s,
-    dark ? "rgba(255,255,255,0.42)" : C.faint,
+    dark ? "rgba(239,230,210,0.42)" : C.faint,
     500,
   );
 }
@@ -150,16 +150,16 @@ function drawHeading(
   dark = false,
 ) {
   text(ctx, title, left, y, 30 * s, dark ? C.onField : C.ink, 700);
-  text(ctx, meta, left, y + 23 * s, 14 * s, dark ? "rgba(255,255,255,0.6)" : C.faint, 500);
+  text(ctx, meta, left, y + 23 * s, 14 * s, dark ? "rgba(239,230,210,0.6)" : C.faint, 500);
 
   ctx.font = `700 ${12.5 * s}px Inter, sans-serif`;
   const tw = ctx.measureText(action).width + 32 * s;
   const bh = 38 * s;
   const bx = 1400 * s - 34 * s - tw;
   roundRect(ctx, bx, y - 20 * s, tw, bh, 7 * s);
-  ctx.fillStyle = dark ? C.mark : C.field;
+  ctx.fillStyle = dark ? "#c89b55" : C.field;
   ctx.fill();
-  text(ctx, action, bx + 16 * s, y + 4 * s, 12.5 * s, dark ? "#0a0a0a" : C.onField, 700);
+  text(ctx, action, bx + 16 * s, y + 4 * s, 12.5 * s, dark ? "#1d1506" : C.onField, 700);
 }
 
 function drawMetrics(
@@ -175,9 +175,9 @@ function drawMetrics(
   items.forEach(([label, value], index) => {
     const x = left + index * (width + gap);
     roundRect(ctx, x, y, width, 96 * s, 8 * s);
-    ctx.fillStyle = dark ? "rgba(255,255,255,0.055)" : C.paper2;
+    ctx.fillStyle = dark ? "rgba(239,230,210,0.06)" : C.paper2;
     ctx.fill();
-    text(ctx, label, x + 16 * s, y + 28 * s, 11.5 * s, dark ? "rgba(255,255,255,0.52)" : C.faint, 600);
+    text(ctx, label, x + 16 * s, y + 28 * s, 11.5 * s, dark ? "rgba(239,230,210,0.52)" : C.faint, 600);
     text(ctx, value, x + 16 * s, y + 64 * s, 22 * s, dark ? C.onField : C.ink, 700);
   });
   return y + 96 * s;
@@ -193,28 +193,28 @@ function drawRows(
 ) {
   const width = 1060 * s;
   y += 18 * s;
-  ctx.fillStyle = dark ? "rgba(255,255,255,0.09)" : C.line;
+  ctx.fillStyle = dark ? "rgba(239,230,210,0.1)" : C.line;
   ctx.fillRect(left, y, width, 1);
   for (const row of rows) {
     y += 20 * s;
     text(ctx, row.title, left, y + 18 * s, 15 * s, dark ? C.onField : C.ink, 600);
-    text(ctx, row.meta, left, y + 37 * s, 11.5 * s, dark ? "rgba(255,255,255,0.46)" : C.faint, 500);
+    text(ctx, row.meta, left, y + 37 * s, 11.5 * s, dark ? "rgba(239,230,210,0.46)" : C.faint, 500);
 
     const bg =
       row.tagTone === "mark"
         ? C.mark
         : row.tagTone === "tint"
           ? dark
-            ? "rgba(255,255,255,0.16)"
+            ? "rgba(239,230,210,0.16)"
             : C.tint
           : dark
-            ? "rgba(255,255,255,0.08)"
+            ? "rgba(239,230,210,0.08)"
             : C.paper3;
     const color =
       row.tagTone === "mark"
-        ? "#0a0a0a"
+        ? "#1d1506"
         : dark
-          ? "rgba(255,255,255,0.78)"
+          ? "rgba(239,230,210,0.78)"
           : C.soft;
     ctx.font = `600 ${11.5 * s}px Inter, sans-serif`;
     const tw = ctx.measureText(row.tag).width + 20 * s;
@@ -224,7 +224,7 @@ function drawRows(
     text(ctx, row.tag, left + width - tw + 10 * s, y + 20 * s, 11.5 * s, color, 600);
 
     y += 54 * s;
-    ctx.fillStyle = dark ? "rgba(255,255,255,0.08)" : C.line;
+    ctx.fillStyle = dark ? "rgba(239,230,210,0.09)" : C.line;
     ctx.fillRect(left, y, width, 1);
   }
   return y;

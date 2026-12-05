@@ -24,7 +24,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
   return (
     <Link
       href={href}
-      className="text-[0.9375rem] leading-6 text-white/60 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="text-[0.9375rem] leading-6 text-[#e9dfc8]/60 transition-colors hover:text-[#e9dfc8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9dfc8]"
     >
       {children}
     </Link>
@@ -33,27 +33,32 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
 
 function ColumnHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-[0.75rem] font-semibold tracking-[0.08em] text-white/45 uppercase">
+    <h2 className="text-[0.75rem] font-semibold tracking-[0.08em] text-[#e9dfc8]/45 uppercase">
       {children}
     </h2>
   );
 }
 
 /**
- * Corporate footer. A fixed black field in both themes, because the supplied
- * logo is white. Restrained scale: the brand mark is small, the closing CTA is
- * a single link, and nothing here competes with the hero.
+ * Corporate footer. A fixed deep-forest field in both themes, because the
+ * supplied logo is white. Restrained scale: the brand mark is small, the
+ * closing CTA is a single link, and nothing here competes with the hero.
  */
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#0a0a0a] text-white">
+    <footer className="relative border-t border-[#e9dfc8]/10 bg-[#061b15] text-[#e9dfc8]">
+      {/* gold seam along the top edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent opacity-60"
+      />
       <div className="page-frame">
         <div className="grid grid-cols-1 gap-x-8 gap-y-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-10 lg:py-16">
           <div className="sm:col-span-2 lg:col-span-5">
             <Link
               href="/"
               aria-label={`${BRAND.name} — home`}
-              className="inline-flex w-max rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="inline-flex w-max rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e9dfc8]"
             >
               <Image
                 src={logo}
@@ -62,7 +67,7 @@ export function Footer() {
                 className="h-8 w-auto"
               />
             </Link>
-            <p className="mt-5 max-w-[34ch] text-[0.9375rem] leading-6 text-white/65">
+            <p className="mt-5 max-w-[34ch] text-[0.9375rem] leading-6 text-[#e9dfc8]/65">
               Software products and engineering, built in Ghana for the work that actually happens.
             </p>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
@@ -72,7 +77,7 @@ export function Footer() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[0.875rem] text-white/55 underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="text-[0.875rem] text-[#e9dfc8]/55 underline underline-offset-4 transition-colors hover:text-[#e9dfc8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9dfc8]"
                 >
                   {item.label}
                   <span className="sr-only"> (opens in a new tab)</span>
@@ -81,7 +86,7 @@ export function Footer() {
             </div>
             <Link
               href={ROUTES.contact}
-              className="group mt-7 inline-flex items-center gap-3 border-b border-white/30 pb-1 text-[0.9375rem] font-semibold text-white transition-colors hover:border-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="group mt-7 inline-flex items-center gap-3 border-b border-[#e9dfc8]/30 pb-1 text-[0.9375rem] font-semibold text-[#e9dfc8] transition-colors hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e9dfc8]"
             >
               Start a project
               <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
@@ -126,7 +131,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${CONTACT.email}`}
-                  className="font-semibold break-words text-white transition-colors hover:text-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="font-semibold break-words text-[#e9dfc8] transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9dfc8]"
                 >
                   {CONTACT.email}
                 </a>
@@ -134,40 +139,40 @@ export function Footer() {
               <li>
                 <a
                   href={`tel:${CONTACT.phoneCallsWhatsapp}`}
-                  className="text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="text-[#e9dfc8]/70 transition-colors hover:text-[#e9dfc8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9dfc8]"
                 >
                   {CONTACT.phoneCallsWhatsapp}
                 </a>
-                <span className="mt-0.5 block text-[0.8125rem] text-white/40">
+                <span className="mt-0.5 block text-[0.8125rem] text-[#e9dfc8]/40">
                   Calls and WhatsApp
                 </span>
               </li>
               <li>
                 <a
                   href={`tel:${CONTACT.phoneCallsOnly}`}
-                  className="text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="text-[#e9dfc8]/70 transition-colors hover:text-[#e9dfc8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9dfc8]"
                 >
                   {CONTACT.phoneCallsOnly}
                 </a>
-                <span className="mt-0.5 block text-[0.8125rem] text-white/40">Calls only</span>
+                <span className="mt-0.5 block text-[0.8125rem] text-[#e9dfc8]/40">Calls only</span>
               </li>
             </ul>
-            <p className="mt-5 text-[0.8125rem] leading-5 text-white/40">{CONTACT.address}</p>
+            <p className="mt-5 text-[0.8125rem] leading-5 text-[#e9dfc8]/40">{CONTACT.address}</p>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[0.8125rem] leading-5 text-white/40">
+        <div className="flex flex-col gap-3 border-t border-[#e9dfc8]/10 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[0.8125rem] leading-5 text-[#e9dfc8]/40">
             © <CurrentYear fallback={2026} /> {BRAND.name}. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8125rem] text-white/50">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8125rem] text-[#e9dfc8]/50">
             <Link
               href={ROUTES.privacy}
-              className="transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="transition-colors hover:text-[#e9dfc8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9dfc8]"
             >
               Privacy notice
             </Link>
-            <AnalyticsSettingsButton className="text-left text-[0.8125rem] text-white/50 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" />
+            <AnalyticsSettingsButton className="inline-flex min-h-6 items-center text-left text-[0.8125rem] text-[#e9dfc8]/50 transition-colors hover:text-[#e9dfc8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9dfc8]" />
             <span>{CONTACT.registration} · Registered in Ghana</span>
           </div>
         </div>

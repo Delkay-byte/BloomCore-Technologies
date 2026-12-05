@@ -1,9 +1,11 @@
 import { Analytics } from "@/components/Analytics";
 import { BackToTop } from "@/components/BackToTop";
+import { CursorAura } from "@/components/CursorAura";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HelpChat } from "@/components/HelpChat";
 import { JsonLd } from "@/components/JsonLd";
+import { MagneticButtons } from "@/components/MagneticButtons";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 
 /**
@@ -28,6 +30,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <BackToTop />
       <HelpChat />
       <Analytics />
+      <MagneticButtons />
+      <CursorAura />
       <JsonLd data={organizationSchema()} />
       <JsonLd data={websiteSchema()} />
     </>

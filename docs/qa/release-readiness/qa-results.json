@@ -1,0 +1,1650 @@
+{
+  "base": "http://localhost:3100",
+  "generatedAt": "2026-12-05T16:32:47.067Z",
+  "results": [
+    {
+      "route": "/",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "BloomCore Technologies — Software Development in Ghana"
+    },
+    {
+      "route": "/",
+      "name": "desktop description",
+      "ok": true,
+      "detail": "148 chars"
+    },
+    {
+      "route": "/",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "Technologythat works."
+    },
+    {
+      "route": "/",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/",
+      "name": "desktop canonical",
+      "ok": true,
+      "detail": "https://bloomcoretech.com/"
+    },
+    {
+      "route": "/",
+      "name": "desktop og tags",
+      "ok": true,
+      "detail": "BloomCore Technologies — Software Develo / https://bloomcoretech.com/og-image.png"
+    },
+    {
+      "route": "/",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "2 blocks"
+    },
+    {
+      "route": "/",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/about",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/about",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "About BloomCore Technologies"
+    },
+    {
+      "route": "/about",
+      "name": "desktop description",
+      "ok": true,
+      "detail": "140 chars"
+    },
+    {
+      "route": "/about",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "Built in Ghana, for how work happens here."
+    },
+    {
+      "route": "/about",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/about",
+      "name": "desktop canonical",
+      "ok": true,
+      "detail": "https://bloomcoretech.com/about"
+    },
+    {
+      "route": "/about",
+      "name": "desktop og tags",
+      "ok": true,
+      "detail": "About — BloomCore Technologies / https://bloomcoretech.com/og-image.png"
+    },
+    {
+      "route": "/about",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "2 blocks"
+    },
+    {
+      "route": "/about",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/about",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/about",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/about",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/about",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/about",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/about",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/about",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/about",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/products",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/products",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "Software Products for Ghanaian Organisations"
+    },
+    {
+      "route": "/products",
+      "name": "desktop description",
+      "ok": true,
+      "detail": "152 chars"
+    },
+    {
+      "route": "/products",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "Software built and operated here."
+    },
+    {
+      "route": "/products",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/products",
+      "name": "desktop canonical",
+      "ok": true,
+      "detail": "https://bloomcoretech.com/products"
+    },
+    {
+      "route": "/products",
+      "name": "desktop og tags",
+      "ok": true,
+      "detail": "Products — BloomCore Technologies / https://bloomcoretech.com/og-image.png"
+    },
+    {
+      "route": "/products",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "2 blocks"
+    },
+    {
+      "route": "/products",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/products",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/products",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/products",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "SchemeKnit — Lesson Planning Software for Teachers"
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "desktop description",
+      "ok": true,
+      "detail": "137 chars"
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "SchemeKnit"
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "desktop canonical",
+      "ok": true,
+      "detail": "https://bloomcoretech.com/products/schemeknit"
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "desktop og tags",
+      "ok": true,
+      "detail": "SchemeKnit — BloomCore Technologies / https://bloomcoretech.com/og-image.png"
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "5 blocks"
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/products/schemeknit",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/products/maacash",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/products/maacash",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "MaaCash — Business Operations Software"
+    },
+    {
+      "route": "/products/maacash",
+      "name": "desktop description",
+      "ok": true,
+      "detail": "146 chars"
+    },
+    {
+      "route": "/products/maacash",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "MaaCash"
+    },
+    {
+      "route": "/products/maacash",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/products/maacash",
+      "name": "desktop canonical",
+      "ok": true,
+      "detail": "https://bloomcoretech.com/products/maacash"
+    },
+    {
+      "route": "/products/maacash",
+      "name": "desktop og tags",
+      "ok": true,
+      "detail": "MaaCash — BloomCore Technologies / https://bloomcoretech.com/og-image.png"
+    },
+    {
+      "route": "/products/maacash",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "5 blocks"
+    },
+    {
+      "route": "/products/maacash",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products/maacash",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products/maacash",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products/maacash",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products/maacash",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products/maacash",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/products/maacash",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/products/maacash",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/products/maacash",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "TillProof — Retail Software for Electrical Shops"
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "desktop description",
+      "ok": true,
+      "detail": "154 chars"
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "TillProof"
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "desktop canonical",
+      "ok": true,
+      "detail": "https://bloomcoretech.com/products/tillproof"
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "desktop og tags",
+      "ok": true,
+      "detail": "TillProof — BloomCore Technologies / https://bloomcoretech.com/og-image.png"
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "4 blocks"
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/products/tillproof",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/services",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/services",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "Software Development Services in Ghana"
+    },
+    {
+      "route": "/services",
+      "name": "desktop description",
+      "ok": true,
+      "detail": "122 chars"
+    },
+    {
+      "route": "/services",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "Software, scoped to what we can deliver."
+    },
+    {
+      "route": "/services",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/services",
+      "name": "desktop canonical",
+      "ok": true,
+      "detail": "https://bloomcoretech.com/services"
+    },
+    {
+      "route": "/services",
+      "name": "desktop og tags",
+      "ok": true,
+      "detail": "Services — BloomCore Technologies / https://bloomcoretech.com/og-image.png"
+    },
+    {
+      "route": "/services",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "2 blocks"
+    },
+    {
+      "route": "/services",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/services",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/services",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/services",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/services",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/services",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/services",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/services",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/services",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/work",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/work",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "Software Products and Projects — BloomCore Technologies"
+    },
+    {
+      "route": "/work",
+      "name": "desktop description",
+      "ok": true,
+      "detail": "123 chars"
+    },
+    {
+      "route": "/work",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "Products built and operated here."
+    },
+    {
+      "route": "/work",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/work",
+      "name": "desktop canonical",
+      "ok": true,
+      "detail": "https://bloomcoretech.com/work"
+    },
+    {
+      "route": "/work",
+      "name": "desktop og tags",
+      "ok": true,
+      "detail": "Work — BloomCore Technologies / https://bloomcoretech.com/og-image.png"
+    },
+    {
+      "route": "/work",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "2 blocks"
+    },
+    {
+      "route": "/work",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/work",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/work",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/work",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/work",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/work",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/work",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/work",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/work",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/resources",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/resources",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "Resources — Practical Software and Operations Guides"
+    },
+    {
+      "route": "/resources",
+      "name": "desktop description",
+      "ok": true,
+      "detail": "126 chars"
+    },
+    {
+      "route": "/resources",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "Practical guides from the work."
+    },
+    {
+      "route": "/resources",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/resources",
+      "name": "desktop canonical",
+      "ok": true,
+      "detail": "https://bloomcoretech.com/resources"
+    },
+    {
+      "route": "/resources",
+      "name": "desktop og tags",
+      "ok": true,
+      "detail": "Resources — BloomCore Technologies / https://bloomcoretech.com/og-image.png"
+    },
+    {
+      "route": "/resources",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "3 blocks"
+    },
+    {
+      "route": "/resources",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/resources",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/resources",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/resources",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "How to turn a scheme of learning into weekly lesson plans — BloomCore Technologies"
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "desktop description",
+      "ok": true,
+      "detail": "144 chars"
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "How to turn a scheme of learning into weekly lesson plans"
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "desktop canonical",
+      "ok": true,
+      "detail": "https://bloomcoretech.com/resources/scheme-of-learning-to-weekly-lesson-plans"
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "desktop og tags",
+      "ok": true,
+      "detail": "How to turn a scheme of learning into we / https://bloomcoretech.com/og-image.png"
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "4 blocks"
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/resources/scheme-of-learning-to-weekly-lesson-plans",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "Recordkeeping for a mobile money business: a daily routine that works — BloomCore Technologies"
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "desktop description",
+      "ok": true,
+      "detail": "134 chars"
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "Recordkeeping for a mobile money business: a daily routine that works"
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "desktop canonical",
+      "ok": true,
+      "detail": "https://bloomcoretech.com/resources/mobile-money-business-recordkeeping"
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "desktop og tags",
+      "ok": true,
+      "detail": "Recordkeeping for a mobile money busines / https://bloomcoretech.com/og-image.png"
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "4 blocks"
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/resources/mobile-money-business-recordkeeping",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "Stock control for electrical shops: item codes, counts and accountability — BloomCore Technologies"
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "desktop description",
+      "ok": true,
+      "detail": "140 chars"
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "Stock control for electrical shops: item codes, counts and accountability"
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "desktop canonical",
+      "ok": true,
+      "detail": "https://bloomcoretech.com/resources/electrical-shop-stock-control"
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "desktop og tags",
+      "ok": true,
+      "detail": "Stock control for electrical shops: item / https://bloomcoretech.com/og-image.png"
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "4 blocks"
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/resources/electrical-shop-stock-control",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/founder",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/founder",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "Saviour Amegayie — Founder — BloomCore Technologies"
+    },
+    {
+      "route": "/founder",
+      "name": "desktop description",
+      "ok": true,
+      "detail": "135 chars"
+    },
+    {
+      "route": "/founder",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "SaviourAmegayie"
+    },
+    {
+      "route": "/founder",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/founder",
+      "name": "desktop canonical",
+      "ok": true,
+      "detail": "https://bloomcoretech.com/founder"
+    },
+    {
+      "route": "/founder",
+      "name": "desktop og tags",
+      "ok": true,
+      "detail": "Saviour Amegayie — Founder — BloomCore T / https://bloomcoretech.com/og-image.png"
+    },
+    {
+      "route": "/founder",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "3 blocks"
+    },
+    {
+      "route": "/founder",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/founder",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/founder",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/founder",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/founder",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/founder",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/founder",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/founder",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/founder",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/contact",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/contact",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "Contact BloomCore Technologies"
+    },
+    {
+      "route": "/contact",
+      "name": "desktop description",
+      "ok": true,
+      "detail": "139 chars"
+    },
+    {
+      "route": "/contact",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "Tell us what the work needs to do"
+    },
+    {
+      "route": "/contact",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/contact",
+      "name": "desktop canonical",
+      "ok": true,
+      "detail": "https://bloomcoretech.com/contact"
+    },
+    {
+      "route": "/contact",
+      "name": "desktop og tags",
+      "ok": true,
+      "detail": "Contact — BloomCore Technologies / https://bloomcoretech.com/og-image.png"
+    },
+    {
+      "route": "/contact",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "2 blocks"
+    },
+    {
+      "route": "/contact",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/contact",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/contact",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/contact",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/contact",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/contact",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/contact",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/contact",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/contact",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/privacy",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/privacy",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "Privacy Notice — BloomCore Technologies"
+    },
+    {
+      "route": "/privacy",
+      "name": "desktop description",
+      "ok": true,
+      "detail": "142 chars"
+    },
+    {
+      "route": "/privacy",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "How BloomCore handles personal data."
+    },
+    {
+      "route": "/privacy",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/privacy",
+      "name": "desktop canonical",
+      "ok": true,
+      "detail": "https://bloomcoretech.com/privacy"
+    },
+    {
+      "route": "/privacy",
+      "name": "desktop og tags",
+      "ok": true,
+      "detail": "Privacy — BloomCore Technologies / https://bloomcoretech.com/og-image.png"
+    },
+    {
+      "route": "/privacy",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "2 blocks"
+    },
+    {
+      "route": "/privacy",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/privacy",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/privacy",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/privacy",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/privacy",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/privacy",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/privacy",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/privacy",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/privacy",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/vesper/index.html",
+      "name": "status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/vesper/index.html",
+      "name": "desktop title",
+      "ok": true,
+      "detail": "Vesper.ai — Operational AI Infrastructure"
+    },
+    {
+      "route": "/vesper/index.html",
+      "name": "desktop one h1",
+      "ok": true,
+      "detail": "Train AI agents on your workflows in minutes."
+    },
+    {
+      "route": "/vesper/index.html",
+      "name": "desktop lang",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "route": "/vesper/index.html",
+      "name": "desktop json-ld",
+      "ok": true,
+      "detail": "0 blocks"
+    },
+    {
+      "route": "/vesper/index.html",
+      "name": "desktop no duplicate ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/vesper/index.html",
+      "name": "desktop images alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/vesper/index.html",
+      "name": "desktop links named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/vesper/index.html",
+      "name": "desktop buttons named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/vesper/index.html",
+      "name": "desktop fields labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/vesper/index.html",
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "route": "/vesper/index.html",
+      "name": "mobile status 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "route": "/vesper/index.html",
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "route": "/vesper/index.html",
+      "name": "mobile one h1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "route": "/",
+      "name": "internal links resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "/404",
+      "name": "unknown route returns 404",
+      "ok": true,
+      "detail": "404"
+    },
+    {
+      "route": "/404",
+      "name": "designed 404 copy",
+      "ok": true,
+      "detail": "Skip to content\nAbout\nProducts\nServices\nWork\nResources\nFounder\nContact"
+    },
+    {
+      "route": "console",
+      "name": "no console or page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "route": "network",
+      "name": "no same-origin 4xx/5xx responses",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -13,11 +13,11 @@ const ProductCarousel3D = dynamic(() => import("@/components/stage/ProductCarous
 
 function StageSkeleton() {
   return (
-    <div className="carousel-skeleton h-full w-full rounded-[8px] bg-white/5" aria-hidden="true">
+    <div className="carousel-skeleton h-full w-full rounded-[8px] bg-[#08251d]/60" aria-hidden="true">
       <div className="flex h-full flex-col justify-center gap-3 px-8">
-        <div className="h-2.5 w-24 rounded bg-white/10" />
-        <div className="h-2.5 w-56 rounded bg-white/10" />
-        <div className="mt-4 h-28 w-full rounded bg-white/10" />
+        <div className="h-2.5 w-24 rounded bg-[#08251d]/80" />
+        <div className="h-2.5 w-56 rounded bg-[#08251d]/80" />
+        <div className="mt-4 h-28 w-full rounded bg-[#08251d]/80" />
       </div>
     </div>
   );
@@ -42,11 +42,11 @@ function ProductPanel2D({ index }: { index: number }) {
     <div className="relative flex h-full items-center justify-center px-4">
       <div
         aria-hidden="true"
-        className="absolute top-8 left-8 hidden h-[62%] w-[55%] -rotate-6 rounded-[8px] bg-white/8 sm:block"
+        className="absolute top-8 left-8 hidden h-[62%] w-[55%] -rotate-6 rounded-[8px] bg-[#08251d]/50 sm:block"
       />
       <div
         aria-hidden="true"
-        className="absolute top-9 right-8 hidden h-[62%] w-[55%] rotate-6 rounded-[8px] bg-white/8 sm:block"
+        className="absolute top-9 right-8 hidden h-[62%] w-[55%] rotate-6 rounded-[8px] bg-[#08251d]/50 sm:block"
       />
       <div className="relative w-full max-w-[560px] overflow-hidden rounded-[8px] shadow-[0_28px_60px_-28px_rgba(0,0,0,0.65)]">
         <canvas
@@ -155,7 +155,7 @@ export function HeroStage() {
 
   return (
     <div
-      className="relative flex h-full flex-col overflow-hidden rounded-[var(--radius)] bg-accent p-4 text-accent-contrast sm:p-6"
+      className="relative flex h-full flex-col overflow-hidden rounded-[20px] border border-line/70 bg-accent p-4 text-accent-contrast sm:p-6"
       role="region"
       aria-roledescription="carousel"
       aria-label="BloomCore product showcase"
@@ -177,7 +177,7 @@ export function HeroStage() {
         </p>
       </div>
 
-      <div className="relative order-2 mt-3 min-h-[300px] flex-1 sm:min-h-[350px]">
+      <div className="relative order-2 mt-3 h-[320px] sm:h-[360px] lg:h-auto lg:min-h-[330px] lg:flex-1">
         {mode === "webgl" ? (
           <StageBoundary fallback={<ProductPanel2D index={index} />}>
             <ProductCarousel3D
@@ -212,8 +212,8 @@ export function HeroStage() {
               aria-pressed={selected}
               className={
                 selected
-                  ? "min-h-10 rounded-[7px] bg-gold px-3.5 text-[0.8125rem] font-bold text-gold-contrast transition-colors"
-                  : "min-h-10 rounded-[7px] border border-accent-contrast/25 px-3.5 text-[0.8125rem] font-medium text-accent-contrast/75 transition-colors hover:border-accent-contrast/60 hover:text-accent-contrast"
+                  ? "min-h-10 rounded-[10px] bg-gold px-3.5 text-[0.8125rem] font-bold text-gold-contrast transition-colors"
+                  : "min-h-10 rounded-[10px] border border-accent-contrast/25 px-3.5 text-[0.8125rem] font-medium text-accent-contrast/75 transition-colors hover:border-accent-contrast/60 hover:text-accent-contrast"
               }
             >
               {item.name}
@@ -225,7 +225,7 @@ export function HeroStage() {
             type="button"
             onClick={() => choose(index - 1)}
             aria-label="Previous product"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[7px] border border-accent-contrast/25 text-accent-contrast transition-colors hover:border-accent-contrast/70 hover:bg-white/5 active:translate-y-px"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-accent-contrast/25 text-accent-contrast transition-colors hover:border-accent-contrast/70 hover:bg-[#08251d]/60 active:translate-y-px"
           >
             <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
               <path d="M17 7H1m6.5-6L1 7l6.5 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -235,7 +235,7 @@ export function HeroStage() {
             type="button"
             onClick={() => choose(index + 1)}
             aria-label="Next product"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[7px] border border-accent-contrast/25 text-accent-contrast transition-colors hover:border-accent-contrast/70 hover:bg-white/5 active:translate-y-px"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-accent-contrast/25 text-accent-contrast transition-colors hover:border-accent-contrast/70 hover:bg-[#08251d]/60 active:translate-y-px"
           >
             <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
               <path d="M1 7h16m-6.5-6L17 7l-6.5 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />

@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
-import { ProductPageShell, type ProductDetail } from "@/components/ProductPageShell";
-import { BRAND, PRODUCT_LINKS } from "@/lib/brand";
+import {
+  AudienceList,
+  FaqList,
+  LimitNote,
+  MetaStrip,
+  ProductBreadcrumbs,
+  ProductClose,
+  ProductHead,
+  RelatedProducts,
+  type ProductDetail,
+} from "@/components/products/ProductBlocks";
+import { MaaCashStage } from "@/components/products/ProductStages";
+import { Container } from "@/components/Page";
+import { BRAND, PRODUCT_LINKS, ROUTES } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: { absolute: "MaaCash — Business Operations Software" },
@@ -10,6 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `MaaCash — ${BRAND.name}`,
     url: "/products/maacash",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: BRAND.name }],
     description:
       "Multi-location administration, staff and role management, mobile-money operations and susu collection workflows in one platform.",
   },
@@ -138,5 +151,166 @@ const detail: ProductDetail = {
 };
 
 export default function MaaCashPage() {
-  return <ProductPageShell detail={detail} />;
+  return (
+    <>
+      <ProductHead detail={detail} />
+
+      {/* ═══ Hero — operations console: title band over a full-width board ═══ */}
+      <section className="relative overflow-hidden bg-background pt-[128px] lg:pt-[168px]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(1000px_520px_at_50%_-10%,rgba(183,139,69,0.18),transparent_70%)]"
+        />
+        <Container width="wide">
+          <ProductBreadcrumbs detail={detail} />
+          <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-14">
+            <div className="lg:col-span-8">
+              <p className="label text-gold">{detail.category}</p>
+              <h1 className="mt-5 font-display text-[clamp(3.2rem,8vw,6.6rem)] leading-[0.9] font-medium tracking-[-0.035em]">
+                MaaCash
+              </h1>
+              <p className="mt-6 max-w-[54ch] text-[clamp(1.12rem,1.8vw,1.45rem)] leading-[1.5] text-foreground-subtle">
+                {detail.lead}
+              </p>
+            </div>
+            <div className="flex flex-col gap-4 lg:col-span-4">
+              <a
+                href={detail.launch?.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-analytics="product_outbound_click"
+                data-product="MaaCash"
+                data-location="product_launch"
+                data-destination="product_application"
+                className="inline-flex h-12 items-center justify-center rounded-[10px] bg-accent px-6 text-[0.95rem] font-semibold text-accent-contrast transition-colors hover:bg-accent-strong"
+              >
+                {detail.launch?.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <a
+                href={`${ROUTES.contact}?subject=${encodeURIComponent("Enquiry about MaaCash")}`}
+                className="inline-flex h-12 items-center justify-center rounded-[10px] border border-line-strong px-6 text-[0.95rem] font-semibold text-foreground transition-colors hover:bg-surface-2"
+              >
+                Talk to us first
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-12">
+            <MetaStrip items={detail.meta} />
+          </div>
+        </Container>
+
+        {/* the operations board — the product's own environment */}
+        <Container width="wide" className="mt-12 pb-14">
+          <MaaCashStage />
+        </Container>
+      </section>
+
+      {/* ═══ Overview — ledger rows ═══ */}
+      <section className="border-y border-line/70 bg-surface/25 section-pad">
+        <Container width="wide">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+            <h2 className="max-w-[14ch] font-display text-[clamp(2.15rem,4.4vw,3.5rem)] leading-[1.0] font-medium tracking-[-0.025em]">
+              One record set, scoped to the role reading it.
+            </h2>
+            <p className="max-w-[30ch] text-[1.02rem] leading-[1.65] text-foreground-faint lg:pt-2">
+              Available and in use. Described here at the level of process rather than customer
+              detail.
+            </p>
+          </div>
+          <dl className="mt-12">
+            {[
+              { term: "The situation", body: detail.overview[0] },
+              { term: "The platform", body: detail.overview[1] },
+              { term: "The status", body: detail.overview[2] },
+            ].map((row) => (
+              <div
+                key={row.term}
+                className="grid gap-4 border-t border-line py-7 lg:grid-cols-[minmax(0,0.35fr)_minmax(0,1fr)] lg:gap-14"
+              >
+                <dt className="label text-gold">{row.term}</dt>
+                <dd className="max-w-[68ch] text-[1.05rem] leading-[1.8] text-foreground-subtle">
+                  {row.body}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
+      {/* ═══ Capabilities — console module grid ═══ */}
+      <section className="gold-seam bg-accent section-pad text-accent-contrast">
+        <Container width="wide">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <h2 className="max-w-[15ch] font-display text-[clamp(2.15rem,4.4vw,3.5rem)] leading-[1.0] font-medium tracking-[-0.025em]">
+              What the platform does today.
+            </h2>
+            <p className="max-w-[40ch] text-[1.02rem] leading-[1.65] text-accent-contrast/80">
+              Six capability areas, each scoped to a role inside the organisation.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-px border border-accent-contrast/15 bg-accent-contrast/10 sm:grid-cols-2 lg:grid-cols-3">
+            {detail.capabilities.map((capability, i) => (
+              <div key={capability.title} className="bg-accent p-6 lg:p-8">
+                <p className="mono text-[0.72rem] tracking-[0.22em] text-accent-contrast/55">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-4 text-[1.18rem] leading-snug font-semibold text-accent-contrast">
+                  {capability.title}
+                </h3>
+                <p className="mt-3 text-[0.96rem] leading-[1.7] text-accent-contrast/80">
+                  {capability.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ═══ Audience — role rows ═══ */}
+      <section className="bg-background section-pad">
+        <Container width="wide">
+          <h2 className="max-w-[16ch] font-display text-[clamp(2.15rem,4.4vw,3.5rem)] leading-[1.0] font-medium tracking-[-0.025em]">
+            Who uses it, and what they see.
+          </h2>
+          <div className="mt-10">
+            <AudienceList items={detail.audience} variant="rows" />
+          </div>
+        </Container>
+      </section>
+
+      {/* ═══ Limits ═══ */}
+      <section className="bg-surface/25 section-pad-sm">
+        <Container width="wide">
+          <LimitNote items={detail.limits} tone="sand" />
+        </Container>
+      </section>
+
+      {/* ═══ FAQs — stacked, wide measure ═══ */}
+      <section className="bg-background section-pad">
+        <Container width="wide">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <h2 className="max-w-[12ch] font-display text-[clamp(2.15rem,4.4vw,3.5rem)] leading-[1.0] font-medium tracking-[-0.025em] lg:col-span-4">
+              Straight answers.
+            </h2>
+            <div className="lg:col-span-8">
+              <FaqList items={detail.faqs} variant="stack" />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <ProductClose
+        title="Put the records in one place."
+        body="Send a short description of your locations, roles and current process, and we will tell you plainly whether MaaCash fits."
+        actionLabel={detail.launch?.label ?? "Visit MaaCash"}
+        actionHref={detail.launch?.url ?? PRODUCT_LINKS.maacash}
+        secondaryLabel="Ask a question"
+        secondaryHref={`${ROUTES.contact}?subject=${encodeURIComponent("Enquiry about MaaCash")}`}
+      />
+
+      <RelatedProducts slug="maacash" />
+    </>
+  );
 }

@@ -16,10 +16,21 @@ import { ROUTES } from "@/lib/brand";
 export function Analytics() {
   const [consent, setConsent] = useState<AnalyticsConsent | null | "loading">("loading");
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
     const id = window.setTimeout(() => setConsent(readAnalyticsConsent()), 0);
     return () => window.clearTimeout(id);
+  }, []);
+
+  useEffect(() => {
+    // The consent card is a bottom overlay. Showing it on the first screen
+    // would cover the hero's primary CTA, so it waits until the reader has
+    // scrolled. Opening analytics settings always shows it immediately.
+    const onScroll = () => setPastHero(window.scrollY > 320);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -67,7 +78,7 @@ export function Analytics() {
   };
 
   const visible =
-    consent !== "loading" && (consent === null || settingsOpen);
+    consent !== "loading" && (settingsOpen || (consent === null && pastHero));
 
   if (!visible) return null;
 
@@ -77,7 +88,7 @@ export function Analytics() {
     <div
       role="region"
       aria-label="Analytics settings"
-      className="bc-panel-in fixed inset-x-3 bottom-3 z-50 mx-auto max-w-[27rem] rounded-[var(--radius)] border border-line bg-surface p-5 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)] sm:right-auto sm:left-6 sm:mx-0 sm:p-6"
+      className="bc-panel-in fixed inset-x-3 top-[4.75rem] z-50 mx-auto max-w-[27rem] rounded-[var(--radius)] border border-line bg-surface p-5 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)] sm:inset-x-auto sm:top-auto sm:bottom-6 sm:left-[calc(50%-13.5rem)] sm:mx-0 sm:p-6"
     >
       <p className="text-[1.05rem] font-bold text-foreground">Optional analytics</p>
       <p className="mt-2 text-[0.875rem] leading-6 text-foreground-subtle">

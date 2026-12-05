@@ -1,0 +1,186 @@
+{
+  "base": "http://localhost:3100",
+  "generatedAt": "2026-12-05T16:33:31.422Z",
+  "results": [
+    {
+      "name": "theme toggle switches theme",
+      "ok": true,
+      "detail": "system -> dark"
+    },
+    {
+      "name": "theme choice persists",
+      "ok": true,
+      "detail": "dark"
+    },
+    {
+      "name": "theme survives reload",
+      "ok": true,
+      "detail": "dark"
+    },
+    {
+      "name": "theme colours differ",
+      "ok": true,
+      "detail": "rgb(8, 37, 29)"
+    },
+    {
+      "name": "consent panel hidden over hero",
+      "ok": true,
+      "detail": "0 visible"
+    },
+    {
+      "name": "consent panel appears after scroll",
+      "ok": true,
+      "detail": "1 visible"
+    },
+    {
+      "name": "keeping analytics off stores choice",
+      "ok": true,
+      "detail": "denied"
+    },
+    {
+      "name": "keeping analytics off keeps GTM off",
+      "ok": true,
+      "detail": "false"
+    },
+    {
+      "name": "analytics settings reopens panel",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "granting stores choice",
+      "ok": true,
+      "detail": "granted"
+    },
+    {
+      "name": "granting loads GTM",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "help chat opens",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "help chat answers from knowledge base",
+      "ok": true,
+      "detail": "1007 chars"
+    },
+    {
+      "name": "help chat closes on Escape",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "help chat raises no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "quick enquiry validates empty submit",
+      "ok": true,
+      "detail": "Enter your name."
+    },
+    {
+      "name": "quick enquiry submits and confirms",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "contact form blocks empty submit",
+      "ok": true,
+      "detail": "5 invalid fields"
+    },
+    {
+      "name": "contact form focuses first invalid field",
+      "ok": true,
+      "detail": "fullName"
+    },
+    {
+      "name": "contact form submits and confirms",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "contact submission keeps no secrets",
+      "ok": true,
+      "detail": "1 request"
+    },
+    {
+      "name": "back to top hides at top",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "back to top appears after scroll",
+      "ok": true,
+      "detail": "false"
+    },
+    {
+      "name": "back to top returns to top",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "products menu opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "products menu closes on Escape",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "magnetic hover moves buttons across pages",
+      "ok": true,
+      "detail": "15 of 15 sampled"
+    },
+    {
+      "name": "mobile menu opens and locks scroll",
+      "ok": true,
+      "detail": "{\"visible\":true,\"locked\":true,\"magnetic\":false}"
+    },
+    {
+      "name": "mobile menu controls are not magnetic",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile menu closes on Escape",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile theme control reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion shows hero immediately",
+      "ok": true,
+      "detail": "{\"opacity\":\"1\",\"visible\":true}"
+    },
+    {
+      "name": "unknown route returns 404",
+      "ok": true,
+      "detail": "404"
+    },
+    {
+      "name": "404 uses designed copy",
+      "ok": true,
+      "detail": "Skip to content About Products Services Work Resources Found"
+    },
+    {
+      "name": "robots allows public pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sitemap lists product routes",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

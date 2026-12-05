@@ -219,7 +219,7 @@ export default function ProductCarousel3D({
   return (
     <div
       ref={wrapRef}
-      className="relative h-full w-full cursor-grab touch-pan-y active:cursor-grabbing"
+      className="absolute inset-0 cursor-grab touch-pan-y active:cursor-grabbing"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}

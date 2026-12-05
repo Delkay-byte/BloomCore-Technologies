@@ -1,0 +1,96 @@
+{
+  "base": "http://localhost:3100",
+  "generatedAt": "2026-12-05T16:41:37.082Z",
+  "checks": [
+    {
+      "name": "first Tab reaches the skip link",
+      "ok": true,
+      "detail": "{\"text\":\"Skip to content\",\"visible\":true,\"outline\":\"2px\"}"
+    },
+    {
+      "name": "skip link becomes visible on focus",
+      "ok": true,
+      "detail": "undefined"
+    },
+    {
+      "name": "Tab reaches interactive controls",
+      "ok": true,
+      "detail": "12 stops: BloomCore Technologies — h → About → Products → Services → Work → Resources"
+    },
+    {
+      "name": "controls show a focus indicator",
+      "ok": true,
+      "detail": "all clear"
+    },
+    {
+      "name": "Enter activates a focused link",
+      "ok": true,
+      "detail": "/work"
+    },
+    {
+      "name": "Space activates a focused button",
+      "ok": true,
+      "detail": "null → dark"
+    },
+    {
+      "name": "products dropdown opens on keyboard",
+      "ok": true,
+      "detail": "aria-expanded=true"
+    },
+    {
+      "name": "Escape closes the products dropdown",
+      "ok": true,
+      "detail": "aria-expanded=false"
+    },
+    {
+      "name": "every form field is labelled",
+      "ok": true,
+      "detail": "13 fields"
+    },
+    {
+      "name": "required fields are marked",
+      "ok": true,
+      "detail": "4 required"
+    },
+    {
+      "name": "invalid fields expose their error message",
+      "ok": true,
+      "detail": "[{\"name\":\"fullName\",\"idCount\":1,\"resolvedCount\":1,\"described\":true},{\"name\":\"email\",\"idCount\":1,\"resolvedCount\":1,\"described\":true},{\"name\":\"enquiryType\",\"idCount\":1,\"resolvedCount\":1,\"described\":true},{\"name\":\"message\",\"idCount\":2,\"resolvedCount\":2,\"described\":true}]"
+    },
+    {
+      "name": "errors are announced in a live region",
+      "ok": true,
+      "detail": "1 regions"
+    },
+    {
+      "name": "one h1 per page",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "landmarks present",
+      "ok": true,
+      "detail": "{\"main\":1,\"nav\":3,\"footer\":1}"
+    },
+    {
+      "name": "language declared",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "name": "no unnamed links",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no unnamed buttons",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "reduced motion: hero content visible",
+      "ok": true,
+      "detail": "{\"h1Opacity\":\"1\",\"h1Visible\":true,\"ctaVisible\":true}"
+    }
+  ]
+}

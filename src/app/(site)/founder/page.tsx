@@ -1,8 +1,8 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import portrait from "@/assets/founder-portrait.jpg";
-import { ArrowLink, Container, PageHero, Prose } from "@/components/Page";
+import { Container, Eyebrow } from "@/components/Page";
 import { ButtonLink } from "@/components/ui/Button";
 import { BRAND, CONTACT, ROUTES, SOCIAL } from "@/lib/brand";
 
@@ -128,269 +128,359 @@ const personSchema = {
   knowsAbout: ["Data Science", "Software Development", "IT Education", "Artificial Intelligence"],
 };
 
+/* Profile icons — the only public profiles linked from this site. */
+function SocialIcon({ label }: { label: string }) {
+  if (label === "GitHub") {
+    return (
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+        <path d="M12 1.6a10.4 10.4 0 0 0-3.29 20.27c.52.1.71-.23.71-.5v-1.94c-2.9.63-3.51-1.24-3.51-1.24-.47-1.21-1.16-1.53-1.16-1.53-.95-.65.07-.64.07-.64 1.05.08 1.6 1.08 1.6 1.08.93 1.6 2.45 1.14 3.05.87.09-.68.36-1.14.66-1.4-2.32-.27-4.76-1.16-4.76-5.16 0-1.14.41-2.07 1.07-2.8-.11-.27-.47-1.33.1-2.77 0 0 .88-.28 2.87 1.07a9.9 9.9 0 0 1 5.2 0c1.99-1.35 2.87-1.07 2.87-1.07.57 1.44.21 2.5.1 2.77.67.73 1.07 1.66 1.07 2.8 0 4.01-2.44 4.89-4.77 5.15.37.33.71.96.71 1.94v2.88c0 .28.19.61.72.5A10.4 10.4 0 0 0 12 1.6Z" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v10.75H3zM9.5 9.75h3.83v1.47h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76v5.47h-4v-4.85c0-1.16-.02-2.65-1.69-2.65-1.7 0-1.96 1.27-1.96 2.57v4.93h-4z" />
+    </svg>
+  );
+}
+
 export default function FounderPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Founder"
-        title="Saviour Amegayie"
-        lead="Founder of BloomCore Technologies. Data scientist, IT educator, software developer and AI enthusiast."
-      />
+      {/* ═══ Profile cover — portrait plate beside an oversized name ═══ */}
+      <section className="relative overflow-hidden bg-background pt-[128px] lg:pt-[168px]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(1000px_520px_at_76%_-10%,rgba(183,139,69,0.2),transparent_70%)]"
+        />
+        <div aria-hidden="true" className="absolute inset-0 grain" />
+        <Container width="wide">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="relative z-10 lg:col-span-7">
+              <Eyebrow>Founder</Eyebrow>
+              <h1 className="mt-7 font-display text-[clamp(3rem,7.4vw,6.4rem)] leading-[0.92] font-medium tracking-[-0.034em]">
+                Saviour
+                <br />
+                <em className="display-accent">Amegayie</em>
+              </h1>
+              <p className="mt-7 max-w-[46ch] text-[clamp(1.12rem,1.8vw,1.42rem)] leading-[1.5] text-foreground-subtle">
+                Founder of BloomCore Technologies. Data scientist, IT educator, software developer
+                and AI enthusiast.
+              </p>
 
-      <section className="bg-surface py-16 sm:py-20 lg:py-24">
+              {/* discipline chips */}
+              <ul className="mt-8 flex flex-wrap gap-1.5">
+                {disciplines.map((item, i) => (
+                  <li key={item}>
+                    <span
+                      className={`inline-flex h-9 items-center rounded-[8px] px-3.5 text-[0.82rem] ${
+                        i === 0
+                          ? "bg-foreground font-semibold text-background"
+                          : "bg-surface-2/80 text-foreground-subtle ring-1 ring-inset ring-line"
+                      }`}
+                    >
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-9 flex flex-wrap items-center gap-5">
+                <ButtonLink href={`mailto:${CONTACT.email}`}>Email the founder</ButtonLink>
+                <Link
+                  href={ROUTES.work}
+                  className="text-[0.98rem] font-semibold text-foreground underline decoration-1 decoration-gold/50 underline-offset-4 hover:decoration-gold"
+                >
+                  See the work
+                </Link>
+              </div>
+            </div>
+
+            {/* portrait plate */}
+            <div className="relative lg:col-span-5">
+              <div className="relative h-[420px] overflow-hidden rounded-[22px] border border-line-strong/50 sm:h-[560px]">
+                <Image
+                  src={portrait}
+                  alt="Saviour Amegayie, founder of BloomCore Technologies"
+                  fill
+                  sizes="(min-width: 1024px) 42vw, 100vw"
+                  placeholder="blur"
+                  className="object-cover object-top"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(8,37,29,0.8))]"
+                />
+                <div className="absolute right-5 bottom-5 left-5">
+                  <p className="label text-foreground-subtle">Saviour Amegayie</p>
+                  <p className="mt-1 text-[0.92rem] text-foreground-subtle/80">
+                    Founder · BloomCore Technologies
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ═══ Bio + the record ═══ */}
+      <section className="border-y border-line/70 bg-surface/25 section-pad">
+        <Container width="wide">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <h2 className="max-w-[16ch] font-display text-[clamp(2.15rem,4.4vw,3.5rem)] leading-[1.0] font-medium tracking-[-0.025em]">
+                From the classroom to the codebase.
+              </h2>
+              <div className="mt-8 flex flex-col gap-6 text-[1.12rem] leading-[1.8] text-foreground-subtle">
+                <p>
+                  <span className="float-left mr-3 font-display text-[3.6rem] leading-[0.8] text-gold">
+                    S
+                  </span>
+                  avior Amegayie founded BloomCore Technologies to build software for the way work
+                  is actually done in Ghana. Seven years in the classroom, followed by project work
+                  in data science and full-stack development, shaped that focus: tools that fit
+                  limited time, intermittent connectivity and small operating teams.
+                </p>
+                <p>
+                  His work spans the full problem: analysing the data behind a decision, building the
+                  application that carries it, and teaching the people who will use it. He graduated
+                  as the Overall Best Graduating Student of TechCrush Data Science Cohort 5 with a
+                  score of 94.7%.
+                </p>
+              </div>
+            </div>
+
+            <dl className="lg:col-span-5">
+              <p className="label text-gold">The record</p>
+              <div className="mt-5">
+                {facts.map((item) => (
+                  <div key={item.term} className="border-t border-line py-4">
+                    <dt className="label text-foreground-faint">{item.term}</dt>
+                    <dd className="mt-2 text-[1.02rem] leading-[1.6] text-foreground">
+                      {item.detail}
+                    </dd>
+                  </div>
+                ))}
+              </div>
+            </dl>
+          </div>
+        </Container>
+      </section>
+
+      {/* ═══ Focus areas + tools ═══ */}
+      <section className="bg-background section-pad">
+        <Container width="wide">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <h2 className="max-w-[16ch] font-display text-[clamp(2.15rem,4.4vw,3.5rem)] leading-[1.0] font-medium tracking-[-0.025em]">
+              Four areas of work.
+            </h2>
+            <p className="max-w-[38ch] text-[1.02rem] leading-[1.65] text-foreground-subtle">
+              The disciplines the company runs on, held by one practitioner and applied to each
+              engagement.
+            </p>
+          </div>
+
+          <ol className="mt-12 grid gap-px sm:grid-cols-2">
+            {focusAreas.map((item, i) => (
+              <li
+                key={item.title}
+                className={`border-t border-line px-1 py-8 lg:px-8 ${i % 2 === 0 ? "sm:border-r" : ""}`}
+              >
+                <div className="flex items-baseline gap-4">
+                  <span className="mono text-[0.72rem] tracking-[0.2em] text-gold">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="font-display text-[clamp(1.55rem,2.6vw,2.15rem)] leading-tight tracking-[-0.02em]">
+                    {item.title}
+                  </h3>
+                </div>
+                <p className="mt-3.5 max-w-[46ch] text-[1.02rem] leading-[1.7] text-foreground-subtle">
+                  {item.detail}
+                </p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-12 border-t border-line pt-8">
+            <p className="label text-foreground-faint">Working tools</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {tools.map((tool) => (
+                <li
+                  key={tool}
+                  className="rounded-full border border-line-strong/60 bg-surface/50 px-3.5 py-1.5 text-[0.85rem] text-foreground-subtle"
+                >
+                  {tool}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      {/* ═══ Products built ═══ */}
+      <section className="border-y border-line/70 bg-surface/25 section-pad">
         <Container width="wide">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <figure>
-                <div className="relative aspect-[4/5] w-full bg-muted">
-                  <Image
-                    src={portrait}
-                    alt="Portrait of Saviour Amegayie, founder of BloomCore Technologies"
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 40vw, 100vw"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <figcaption className="mt-3 flex items-baseline justify-between gap-4">
-                  <p className="text-[0.9375rem] font-semibold text-foreground">
-                    Saviour Amegayie
-                  </p>
-                  <p className="text-[0.8125rem] text-foreground-faint">
-                    Founder · BloomCore Technologies
-                  </p>
-                </figcaption>
-              </figure>
-            </div>
-
-            <div className="lg:col-span-7">
-              <ul className="flex flex-wrap gap-x-4 gap-y-2">
-                {disciplines.map((item) => (
-                  <li key={item} className="text-[0.8125rem] font-medium text-foreground-subtle">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-6">
-                <Prose>
-                  <p>
-                    Saviour Amegayie founded BloomCore Technologies to build software for the way
-                    work is actually done in Ghana. Seven years in the classroom, followed by
-                    project work in data science and full-stack development, shaped that focus: tools
-                    that fit limited time, intermittent connectivity and small operating teams.
-                  </p>
-                  <p>
-                    His work spans the full problem: analysing the data behind a decision, building
-                    the application that carries it, and teaching the people who will use it. He
-                    graduated as the Overall Best Graduating Student of TechCrush Data Science Cohort
-                    5 with a score of 94.7%.
-                  </p>
-                </Prose>
-              </div>
-
-              <dl className="mt-8">
-                {facts.map((item) => (
-                  <div key={item.term} className="grid gap-1 py-4 sm:grid-cols-12 sm:gap-6">
-                    <dt className="text-[0.8125rem] font-semibold text-foreground-faint sm:col-span-3 sm:pt-1">
-                      {item.term}
-                    </dt>
-                    <dd className="text-[0.9375rem] leading-6 text-foreground-subtle sm:col-span-9">
-                      {item.detail}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink
-                  href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Enquiry — BloomCore Technologies")}`}
+              <h2 className="max-w-[14ch] font-display text-[clamp(2.15rem,4.4vw,3.5rem)] leading-[1.0] font-medium tracking-[-0.025em]">
+                Products built under BloomCore Technologies
+              </h2>
+              <div className="mt-7">
+                <Link
+                  href={ROUTES.products}
+                  className="text-[0.98rem] font-semibold text-foreground underline decoration-1 decoration-gold/50 underline-offset-4 hover:decoration-gold"
                 >
-                  Email the founder
-                </ButtonLink>
-                <ButtonLink href={ROUTES.work} variant="outline">
-                  See the work
-                </ButtonLink>
+                  All products
+                </Link>
               </div>
             </div>
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-background py-16 sm:py-20 lg:py-24">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-4">
-              <h2 className="h2 max-w-[10ch]">Four areas of work</h2>
-            </div>
-            <div className="lg:col-span-8">
-              <dl className="grid gap-x-10 sm:grid-cols-2">
-                {focusAreas.map((item) => (
-                  <div key={item.title} className="py-5">
-                    <dt className="text-[1.1rem] font-semibold text-foreground">{item.title}</dt>
-                    <dd className="mt-2 text-[0.9375rem] leading-6 text-foreground-subtle">
-                      {item.detail}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-                <span className="text-[0.8125rem] font-semibold text-foreground-faint">
-                  Working tools
-                </span>
-                {tools.map((tool) => (
-                  <span key={tool} className="text-[0.875rem] text-foreground-subtle">
-                    {tool}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-surface-2 py-16 sm:py-20 lg:py-24">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-4">
-              <h2 className="h2 max-w-[14ch]">Products built under BloomCore Technologies</h2>
-              <div className="mt-6">
-                <ArrowLink href={ROUTES.products}>All products</ArrowLink>
-              </div>
-            </div>
-            <div className="lg:col-span-8">
-              <ul>
-                {products.map((product) => (
-                  <li key={product.name}>
-                    <Link
-                      href={product.href}
-                      className="group grid gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6"
-                    >
-                      <div className="sm:col-span-4">
-                        <h3 className="text-[1.05rem] font-semibold text-foreground underline-offset-4 group-hover:underline">
-                          {product.name}
-                        </h3>
-                        <p className="mt-1 text-[0.8125rem] text-foreground-faint">
-                          {product.status}
-                        </p>
-                      </div>
-                      <p className="text-[0.9375rem] leading-6 text-foreground-subtle sm:col-span-8">
+            <ol className="lg:col-span-7">
+              {products.map((product, i) => (
+                <li key={product.name}>
+                  <Link
+                    href={product.href}
+                    className="group grid items-baseline gap-x-8 gap-y-2 border-t border-line py-7 last:border-b lg:grid-cols-[3.2rem_1fr_auto]"
+                  >
+                    <span className="font-display text-[1.85rem] leading-none text-gold/45">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-[1.65rem] leading-tight tracking-[-0.02em]">
+                        {product.name}
+                      </h3>
+                      <p className="mt-2 max-w-[46ch] text-[0.98rem] leading-[1.65] text-foreground-subtle">
                         {product.detail}
                       </p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                    </div>
+                    <span className="label text-gold">{product.status}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
           </div>
         </Container>
       </section>
 
-      <section className="bg-background py-16 sm:py-20 lg:py-24">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-4">
-              <h2 className="h2 max-w-[14ch]">Analytical work outside the catalogue</h2>
-              <p className="mt-6 max-w-[30ch] text-[1rem] leading-7 text-foreground-subtle">
+      {/* ═══ Analytical work ═══ */}
+      <section className="bg-background section-pad">
+        <Container width="wide">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h2 className="max-w-[18ch] font-display text-[clamp(2.15rem,4.4vw,3.5rem)] leading-[1.0] font-medium tracking-[-0.025em]">
+                Analytical work outside the catalogue
+              </h2>
+              <p className="mt-5 max-w-[52ch] text-[1.02rem] leading-[1.7] text-foreground-subtle">
                 Independent project work, not client engagements. No performance figures are claimed
                 here.
               </p>
-              <div className="mt-7">
-                <ButtonLink
-                  href="https://saviour-amegayie-portfolio.streamlit.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View projects
-                  <span className="sr-only"> (opens the Streamlit portfolio in a new tab)</span>
-                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path
-                      d="M6 3h7v7M13 3L3.5 12.5"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </ButtonLink>
-              </div>
             </div>
-            <div className="lg:col-span-8">
-              <dl className="grid gap-x-10 sm:grid-cols-2">
-                {projects.map((project) => (
-                  <div key={project.name} className="py-5">
-                    <p className="text-[0.8125rem] font-semibold text-foreground-faint">
-                      {project.field}
-                    </p>
-                    <dt className="mt-2 text-[1.05rem] font-semibold text-foreground">
-                      {project.name}
-                    </dt>
-                    <dd className="mt-2 text-[0.9375rem] leading-6 text-foreground-subtle">
-                      {project.detail}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <a
+              href="https://saviour-amegayie-portfolio.streamlit.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center rounded-[10px] border border-line-strong px-6 text-[0.95rem] font-semibold text-foreground transition-colors hover:bg-surface-2"
+            >
+              View projects
+              <span className="sr-only"> (opens the Streamlit portfolio in a new tab)</span>
+            </a>
           </div>
+
+          <dl className="mt-12 grid gap-px sm:grid-cols-3">
+            {projects.map((project, i) => (
+              <div key={project.name} className="border-t-2 border-line px-1 pt-6 lg:px-5">
+                <dt>
+                  <p className="mono text-[0.72rem] tracking-[0.2em] text-gold">
+                    {String(i + 1).padStart(2, "0")} · {project.field}
+                  </p>
+                  <p className="mt-3 text-[1.18rem] leading-snug font-semibold text-foreground">
+                    {project.name}
+                  </p>
+                </dt>
+                <dd className="mt-2.5 text-[0.96rem] leading-[1.7] text-foreground-subtle">
+                  {project.detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </Container>
       </section>
 
-      <section className="bg-accent py-16 text-accent-contrast sm:py-20">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-5">
-              <h2 className="h2 max-w-[12ch] text-accent-contrast">Verify the record directly</h2>
-              <p className="mt-6 max-w-[32ch] text-[1rem] leading-7 text-accent-contrast/70">
+      {/* ═══ Verify the record — public profiles as icons ═══ */}
+      <section className="gold-seam bg-accent section-pad text-accent-contrast">
+        <Container width="wide">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="lg:col-span-7">
+              <h2 className="max-w-[15ch] font-display text-[clamp(2.15rem,4.4vw,3.5rem)] leading-[1.0] font-medium tracking-[-0.025em]">
+                Verify the record directly
+              </h2>
+              <p className="mt-6 max-w-[54ch] text-[1.05rem] leading-[1.75] text-accent-contrast/80">
                 These are the only public profiles linked from this site. Any other account claiming
                 to represent BloomCore Technologies should be treated as unverified.
               </p>
-            </div>
-            <div className="lg:col-span-7">
-              <ul>
-                {SOCIAL.map((item) => (
-                  <li key={item.href} className="flex items-center justify-between gap-4 py-4">
-                    <span className="text-[0.9375rem] font-medium text-accent-contrast">
-                      {item.label}
-                    </span>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[0.9375rem] break-all text-accent-contrast/75 underline-offset-4 hover:text-accent-contrast hover:underline"
-                    >
-                      {item.href.replace("https://", "")}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-5 text-[0.9375rem] leading-6 text-accent-contrast/60">
+              <p className="mt-6 max-w-[54ch] text-[1.05rem] leading-[1.75] text-accent-contrast/80">
                 No CV file is published for download. A full curriculum vitae can be requested from
                 the address below.
               </p>
             </div>
+
+            {/* clickable profile icons — no text URLs */}
+            <div className="lg:col-span-5">
+              <p className="label text-accent-contrast/60">Public profiles</p>
+              <ul className="mt-5 flex flex-wrap gap-3">
+                {SOCIAL.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${item.label} (opens in a new tab)`}
+                      title={item.label}
+                      className="inline-flex h-14 w-14 items-center justify-center rounded-[14px] border border-accent-contrast/25 bg-accent-contrast/[0.08] text-accent-contrast transition-colors hover:bg-accent-contrast/15"
+                    >
+                      <SocialIcon label={item.label} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-[0.92rem] leading-6 text-accent-contrast/70">
+                Contact for anything else:{" "}
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className="font-semibold underline decoration-1 underline-offset-4"
+                >
+                  {CONTACT.email}
+                </a>
+              </p>
+            </div>
           </div>
         </Container>
       </section>
 
-      <section className="bg-background py-20 sm:py-24">
-        <Container width="narrow">
-          <h2 className="h2 max-w-[16ch]">Work with BloomCore Technologies</h2>
-          <p className="lead mt-6 max-w-xl text-foreground-subtle">
-            Describe the problem your organisation is trying to solve. You will get a direct answer
-            about whether it is a fit.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink
-              href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Project enquiry — BloomCore Technologies")}`}
-              size="lg"
-            >
-              Start a conversation
-            </ButtonLink>
-            <ButtonLink href={ROUTES.about} variant="outline" size="lg">
-              About the company
-            </ButtonLink>
+      {/* ═══ Closing ═══ */}
+      <section className="relative overflow-hidden bg-background section-pad">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[420px] bg-[radial-gradient(820px_420px_at_50%_120%,rgba(183,139,69,0.16),transparent_70%)]"
+        />
+        <Container width="wide">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+            <h2 className="max-w-[15ch] font-display text-[clamp(2.35rem,5vw,4.15rem)] leading-[0.99] font-medium tracking-[-0.028em] lg:col-span-7">
+              Work with BloomCore <em className="display-accent">Technologies</em>
+            </h2>
+            <div className="lg:col-span-5">
+              <p className="max-w-[46ch] text-[1.05rem] leading-[1.7] text-foreground-subtle">
+                Describe the problem your organisation is trying to solve. You will get a direct
+                answer about whether it is a fit.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <ButtonLink href={ROUTES.contact} size="lg">
+                  Start a conversation
+                </ButtonLink>
+                <ButtonLink href={ROUTES.about} variant="outline" size="lg">
+                  About the company
+                </ButtonLink>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
@@ -402,4 +492,3 @@ export default function FounderPage() {
     </>
   );
 }
-

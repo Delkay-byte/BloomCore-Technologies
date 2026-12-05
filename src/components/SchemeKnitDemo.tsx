@@ -40,12 +40,12 @@ export function SchemeKnitDemo() {
   const active = indicators[Math.min(selected, Math.max(indicators.length - 1, 0))];
 
   return (
-    <div className="overflow-hidden rounded-[var(--radius)] bg-surface">
+    <div className="elev overflow-hidden rounded-[var(--radius)] border border-line/70 bg-surface">
       <div className="grid lg:grid-cols-12">
-        <div className="bg-surface-2 p-5 sm:p-7 lg:col-span-5 lg:p-9">
+        <div className="border-b border-line/60 bg-surface-2 p-5 sm:p-7 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-9">
           <div className="flex items-center justify-between gap-4">
-            <h3 className="text-[1.1rem] font-bold text-foreground">Scheme lines</h3>
-            <span className="rounded-full bg-surface px-2.5 py-1 text-[0.75rem] font-semibold text-foreground-subtle">
+            <h3 className="text-[1.1rem] font-semibold text-foreground">Scheme lines</h3>
+            <span className="rounded-full bg-surface px-2.5 py-1 text-[0.72rem] font-semibold text-foreground-subtle ring-1 ring-inset ring-line-strong/60">
               Live example
             </span>
           </div>
@@ -64,7 +64,7 @@ export function SchemeKnitDemo() {
             rows={7}
             spellCheck={false}
             aria-describedby="scheme-example-hint"
-            className="mt-2 w-full resize-y rounded-[var(--radius)] border border-line-strong bg-surface p-3.5 font-[family-name:var(--font-sans)] text-[0.9375rem] leading-7 text-foreground placeholder:text-foreground-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            className="mt-2 w-full resize-y rounded-[10px] border border-line-strong bg-surface p-3.5 font-[family-name:var(--font-sans)] text-[0.9375rem] leading-7 text-foreground placeholder:text-foreground-faint focus-visible:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           />
           <p id="scheme-example-hint" className="mt-2 text-[0.8125rem] leading-5 text-foreground-faint">
             Format: Week | Indicator code | Description.
@@ -76,7 +76,7 @@ export function SchemeKnitDemo() {
                 setScheme(SAMPLE);
                 setSelected(0);
               }}
-              className="inline-flex h-10 items-center rounded-[7px] border border-line-strong px-4 text-[0.875rem] font-semibold text-foreground transition-colors hover:bg-surface active:translate-y-px"
+              className="inline-flex h-10 items-center rounded-[10px] border border-line-strong px-4 text-[0.875rem] font-semibold text-foreground transition-colors hover:border-gold/60 hover:bg-surface active:translate-y-px"
             >
               Reset example
             </button>
@@ -90,7 +90,7 @@ export function SchemeKnitDemo() {
           <div data-ui className="overflow-hidden rounded-[8px] border border-line bg-background">
             <div className="flex items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3">
               <p className="text-[13px] font-bold text-foreground">Lesson plan preview</p>
-              <span className="rounded-full bg-gold-soft px-2 py-0.5 text-[10px] font-semibold text-foreground">
+              <span className="rounded-full bg-gold-soft px-2 py-0.5 text-[10px] font-semibold text-gold">
                 Draft
               </span>
             </div>
@@ -107,7 +107,7 @@ export function SchemeKnitDemo() {
                       className={cn(
                         "max-w-full truncate rounded-[4px] px-2 py-1 text-[10px] font-semibold transition-colors",
                         index === selected
-                          ? "bg-accent text-accent-contrast"
+                          ? "bg-gold text-gold-contrast"
                           : "bg-surface-2 text-foreground-subtle hover:text-foreground",
                       )}
                     >
@@ -138,10 +138,10 @@ export function SchemeKnitDemo() {
                       ))}
                     </div>
                     <div className="mt-4 flex flex-wrap gap-2">
-                      <span className="rounded-[5px] bg-accent px-3 py-1.5 text-[10px] font-semibold text-accent-contrast">
+                      <span className="rounded-[6px] bg-gold px-3 py-1.5 text-[10px] font-semibold text-gold-contrast">
                         Preview only
                       </span>
-                      <span className="rounded-[5px] border border-line-strong px-3 py-1.5 text-[10px] font-semibold text-foreground-subtle">
+                      <span className="rounded-[6px] border border-line-strong px-3 py-1.5 text-[10px] font-semibold text-foreground-subtle">
                         Editable in the application
                       </span>
                     </div>

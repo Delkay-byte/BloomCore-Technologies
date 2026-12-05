@@ -19,20 +19,25 @@ export function Container({
   };
 
   return (
-    <div className={cn("mx-auto w-full px-4 sm:px-6", widths[width], className)}>
+    <div className={cn("mx-auto w-full px-5 sm:px-6", widths[width], className)}>
       {children}
     </div>
   );
 }
 
-/** Section context, set as readable text rather than a tracked label. */
+/** Section context — a mono micro-label with a burnished gold dot. */
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="flex items-center gap-2 text-[0.8125rem] leading-5 font-semibold text-foreground-faint">
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-foreground" />
+    <p className="label flex items-center gap-2.5 text-foreground-faint">
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold" />
       {children}
     </p>
   );
+}
+
+/** Editorial section index — `// 02` style marker with a leading rule. */
+export function SectionIndex({ children }: { children: React.ReactNode }) {
+  return <p className="section-index">{children}</p>;
 }
 
 export function SectionHeading({
@@ -74,14 +79,19 @@ export function PageHero({
   headingClassName?: string;
 }) {
   return (
-    <section className="bg-background pt-3 pb-3">
-      <div className="page-frame">
-        <div className="rounded-[var(--radius)] bg-surface px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
+    <section className="relative overflow-hidden bg-background pt-4 pb-4">
+      {/* cinematic gold horizon + signal grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[460px] bg-[radial-gradient(820px_420px_at_50%_-10%,rgba(183,139,69,0.2),transparent_70%)]"
+      />
+      <div className="page-frame relative">
+        <div className="elev-3d grain relative overflow-hidden rounded-[26px] px-5 py-12 sm:px-9 sm:py-14 lg:px-14 lg:py-20">
           {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-8">
               {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-              <h1 className={cn("h1 max-w-[20ch]", eyebrow && "mt-4", headingClassName)}>{title}</h1>
+              <h1 className={cn("h1 max-w-[18ch]", eyebrow && "mt-5", headingClassName)}>{title}</h1>
             </div>
             {lead && (
               <div className="lg:col-span-4 lg:pb-2">
@@ -106,11 +116,11 @@ export function Prose({
   return (
     <div
       className={cn(
-        "flex flex-col gap-5 text-[1.0625rem] leading-[1.7] text-foreground-subtle",
-        "[&_h2]:mt-4 [&_h2]:text-[1.65rem] [&_h2]:leading-tight [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-foreground",
-        "[&_h3]:mt-2 [&_h3]:text-[1.2rem] [&_h3]:font-bold [&_h3]:text-foreground",
+        "flex flex-col gap-5 text-[1.0625rem] leading-[1.75] text-foreground-subtle",
+        "[&_h2]:mt-4 [&_h2]:font-display [&_h2]:text-[1.7rem] [&_h2]:leading-tight [&_h2]:font-medium [&_h2]:tracking-[-0.02em] [&_h2]:text-foreground",
+        "[&_h3]:mt-2 [&_h3]:text-[1.2rem] [&_h3]:font-semibold [&_h3]:text-foreground",
         "[&_strong]:font-semibold [&_strong]:text-foreground",
-        "[&_a]:text-foreground [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4",
+        "[&_a]:text-foreground [&_a]:underline [&_a]:decoration-1 [&_a]:decoration-gold/60 [&_a]:underline-offset-4 [&_a]:hover:decoration-gold",
         className,
       )}
     >
@@ -129,9 +139,9 @@ export function DefinitionList({
       {items.map((item) => (
         <div
           key={item.term}
-          className="grid gap-2 rounded-[var(--radius)] bg-surface px-5 py-5 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] sm:gap-8 sm:px-6"
+          className="grid gap-2 rounded-[var(--radius)] border border-line/60 bg-surface px-5 py-5 transition-colors hover:border-line-strong sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] sm:gap-8 sm:px-6"
         >
-          <dt className="text-[1.05rem] font-bold text-foreground">{item.term}</dt>
+          <dt className="text-[1.05rem] font-semibold text-foreground">{item.term}</dt>
           <dd className="body-copy text-foreground-subtle">{item.detail}</dd>
         </div>
       ))}
@@ -163,7 +173,7 @@ export function ArrowLink({
         viewBox="0 0 17 12"
         fill="none"
         aria-hidden="true"
-        className="transition-transform duration-200 group-hover:translate-x-1"
+        className="text-gold transition-transform duration-200 group-hover:translate-x-1"
       >
         <path d="M1 6h14M10.5 1.5 15 6l-4.5 4.5" stroke="currentColor" strokeWidth="1.6" />
       </svg>
@@ -187,10 +197,11 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-1 text-[0.75rem] leading-none font-bold",
+        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.72rem] leading-none font-semibold",
         tones[tone],
       )}
     >
+      {tone === "default" && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold" />}
       {label}
     </span>
   );

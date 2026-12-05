@@ -1,6 +1,7 @@
-﻿import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLink, Container, PageHero, StatusBadge } from "@/components/Page";
+import type { Metadata } from "next";
+import { ArrowLink, Container, StatusBadge } from "@/components/Page";
+import { HeroStage } from "@/components/stage/HeroStage";
+import { ProductStage } from "@/components/products/ProductStages";
 import { ButtonLink } from "@/components/ui/Button";
 import { BRAND, CONTACT, PRODUCTS, ROUTES } from "@/lib/brand";
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Work — ${BRAND.name}`,
     url: "/work",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: BRAND.name }],
     description:
       "Software built by BloomCore Technologies: SchemeKnit, MaaCash and TillProof, with the operating problem each one addresses.",
   },
@@ -26,18 +28,13 @@ export const metadata: Metadata = {
 
 const hrefs: Record<string, string> = {
   schemeknit: ROUTES.productsSchemeKnit,
-  "maacash": ROUTES.productsMaacash,
+  maacash: ROUTES.productsMaacash,
   tillproof: ROUTES.productsTillProof,
 };
 
 const detail: Record<
   string,
-  {
-    industry: string;
-    problem: string;
-    built: string;
-    statusNote: string;
-  }
+  { industry: string; problem: string; built: string; statusNote: string }
 > = {
   schemeknit: {
     industry: "Education technology",
@@ -47,7 +44,7 @@ const detail: Record<
       "A web platform that extracts the structure of an uploaded scheme, presents it for review, generates lesson plans around each indicator, and lets a teacher edit and export the result.",
     statusNote: "Available and in use by teachers.",
   },
-  "maacash": {
+  maacash: {
     industry: "Business operations",
     problem:
       "Organisations running several locations keep staff records, collection records and money records separately. Oversight depends on someone compiling figures by hand.",
@@ -86,170 +83,254 @@ const principles = [
 export default function WorkPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Work"
-        title="Products built and operated here."
-        lead="The portfolio is small on purpose. Each entry is software the company has built, described with the problem it addresses and its actual status."
-      >
-        <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href={ROUTES.products} size="lg">
-            Product directory
-          </ButtonLink>
-          <ButtonLink href={ROUTES.services} variant="outline" size="lg">
-            Services
-          </ButtonLink>
-        </div>
-        <dl className="mt-8 grid max-w-2xl grid-cols-3 gap-2">
-          {[
-            ["Products", "3"],
-            ["Available", "2"],
-            ["In build", "1"],
-          ].map(([term, value]) => (
-            <div key={term} className="rounded-[8px] bg-surface-2 px-4 py-3">
-              <dt className="text-[0.75rem] font-semibold text-foreground-faint">{term}</dt>
-              <dd className="mt-1 font-display text-[1.8rem] leading-none text-foreground">
-                {value}
-              </dd>
+      {/* ═══ Contact-sheet masthead — media-led portfolio opening ═══ */}
+      <section className="relative overflow-hidden bg-background pt-[128px] pb-0 lg:pt-[176px]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(1000px_520px_at_24%_-10%,rgba(183,139,69,0.2),transparent_70%)]"
+        />
+        <div aria-hidden="true" className="absolute inset-0 grain" />
+        <Container width="wide">
+          <div className="flex items-center gap-4">
+            <p className="label text-gold">{"// Work"}</p>
+            <span aria-hidden="true" className="h-px flex-1 bg-line" />
+            <p className="label text-foreground-faint">Portfolio · 2025 onward</p>
+          </div>
+
+          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+            <h1 className="max-w-[13ch] font-display text-[clamp(2.9rem,7vw,6.2rem)] leading-[0.94] font-medium tracking-[-0.032em] lg:col-span-7">
+              Products built and <em className="display-accent">operated here.</em>
+            </h1>
+            <div className="lg:col-span-5">
+              <p className="text-[clamp(1.12rem,1.8vw,1.45rem)] leading-[1.5] text-foreground-subtle">
+                The portfolio is small on purpose. Each entry is software the company has built,
+                described with the problem it addresses and its actual status.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <ButtonLink href={ROUTES.products}>Product directory</ButtonLink>
+                <ArrowLink href={ROUTES.services}>Services</ArrowLink>
+              </div>
             </div>
-          ))}
-        </dl>
-      </PageHero>
+          </div>
 
-      <div className="bg-surface">
-        {PRODUCTS.map((product) => {
+          {/* stat strip on the fold */}
+          <dl className="mt-12 grid grid-cols-3 border-t border-line">
+            {[
+              ["Products", "3"],
+              ["Available", "2"],
+              ["In build", "1"],
+            ].map(([term, value]) => (
+              <div key={term} className="border-r border-line px-1 py-6 last:border-r-0 lg:px-6">
+                <dt className="label text-foreground-faint">{term}</dt>
+                <dd className="mt-2 font-display text-[clamp(2.4rem,5vw,4rem)] leading-none text-foreground">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          {/* the live product stage — the portfolio's own media */}
+          <figure className="mt-12 pb-14">
+            <div className="h-[380px] sm:h-[440px] lg:h-[480px]">
+              <HeroStage />
+            </div>
+            <figcaption className="mt-4 flex flex-wrap items-center gap-3">
+              <span className="label text-foreground-faint">
+                Product stage · live interface · drag or use the arrows to change product
+              </span>
+              <span aria-hidden="true" className="h-px flex-1 bg-line" />
+              <ArrowLink href={ROUTES.products} className="text-[0.92rem]">
+                The product directory
+              </ArrowLink>
+            </figcaption>
+          </figure>
+        </Container>
+      </section>
+
+      {/* ═══ Portfolio — three large media-led case plates ═══ */}
+      <section className="bg-background">
+        {PRODUCTS.map((product, index) => {
           const entry = detail[product.slug];
+          const stage = product.slug as "schemeknit" | "maacash" | "tillproof";
           return (
-            <section key={product.slug} className="py-12 sm:py-16">
+            <article
+              key={product.slug}
+              className={`border-t border-line/70 ${
+                index % 2 === 1 ? "bg-surface/25" : ""
+              } section-pad-sm`}
+            >
               <Container width="wide">
-                <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
-                  <div className="lg:col-span-4">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <p className="text-[0.8125rem] font-semibold text-foreground-faint">
-                        {entry.industry}
-                      </p>
-                      <StatusBadge
-                        label={product.statusLabel}
-                        tone={product.status === "live" ? "default" : "muted"}
-                      />
+                {/* oversized project header */}
+                <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-14">
+                  <div className="lg:col-span-8">
+                    <div className="flex items-center gap-4">
+                      <span className="font-display text-[clamp(2.8rem,5vw,4.4rem)] leading-none text-gold/35">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <p className="label text-foreground-faint">{entry.industry}</p>
                     </div>
-                    <h2 className="h2 mt-3">
-                      <Link
-                        href={hrefs[product.slug]}
-                        className="underline-offset-4 hover:underline"
-                      >
-                        {product.name}
-                      </Link>
+                    <h2 className="mt-4 font-display text-[clamp(2.5rem,5.5vw,4.6rem)] leading-[0.94] font-medium tracking-[-0.03em]">
+                      {product.name}
                     </h2>
-                    <p className="mt-3 text-[0.9375rem] text-foreground-faint">
+                  </div>
+                  <div className="lg:col-span-4">
+                    <StatusBadge
+                      label={product.statusLabel}
+                      tone={product.status === "live" ? "default" : "muted"}
+                    />
+                    <p className="mt-4 text-[1.02rem] leading-[1.7] text-foreground-subtle">
                       {entry.statusNote}
-                    </p>
-                    <div className="mt-5">
-                      <ArrowLink href={hrefs[product.slug]}>Read the product page</ArrowLink>
-                    </div>
-                  </div>
-
-                  <div className="lg:col-span-4">
-                    <p className="text-[0.8125rem] font-semibold text-foreground-faint">
-                      The problem
-                    </p>
-                    <p className="mt-2 text-[1rem] leading-7 text-foreground-subtle">
-                      {entry.problem}
-                    </p>
-                  </div>
-                  <div className="lg:col-span-4">
-                    <p className="text-[0.8125rem] font-semibold text-foreground-faint">
-                      What was built
-                    </p>
-                    <p className="mt-2 text-[1rem] leading-7 text-foreground-subtle">
-                      {entry.built}
                     </p>
                   </div>
                 </div>
+
+                {/* media + narrative — composition alternates per entry */}
+                <div
+                  className={`mt-10 grid items-start gap-10 lg:gap-14 ${
+                    index === 1
+                      ? "lg:grid-cols-1"
+                      : index === 0
+                        ? "lg:grid-cols-[1.15fr_0.85fr]"
+                        : "lg:grid-cols-[0.85fr_1.15fr]"
+                  }`}
+                >
+                  <div className={index === 2 ? "lg:order-2" : ""}>
+                    <figure className="relative">
+                      <ProductStage product={stage} />
+                      <figcaption className="mt-3 flex items-center gap-3">
+                        <span className="label text-foreground-faint">
+                          {product.name} · representative interface
+                        </span>
+                        <span aria-hidden="true" className="h-px flex-1 bg-line" />
+                        <ArrowLink href={hrefs[product.slug]} className="text-[0.92rem]">
+                          Read the product page
+                        </ArrowLink>
+                      </figcaption>
+                    </figure>
+                  </div>
+
+                  <dl
+                    className={
+                      index === 1
+                        ? "grid gap-8 lg:grid-cols-2 lg:gap-14"
+                        : "flex flex-col gap-8"
+                    }
+                  >
+                    <div className="border-t border-line pt-4">
+                      <dt className="label text-gold">The problem</dt>
+                      <dd className="mt-3 max-w-[58ch] text-[1.02rem] leading-[1.75] text-foreground-subtle">
+                        {entry.problem}
+                      </dd>
+                    </div>
+                    <div className="border-t border-line pt-4">
+                      <dt className="label text-gold">What was built</dt>
+                      <dd className="mt-3 max-w-[58ch] text-[1.02rem] leading-[1.75] text-foreground-subtle">
+                        {entry.built}
+                      </dd>
+                    </div>
+                    <div>
+                      <ArrowLink href={hrefs[product.slug]}>Read the product page</ArrowLink>
+                    </div>
+                  </dl>
+                </div>
               </Container>
-            </section>
+            </article>
           );
         })}
-      </div>
+      </section>
 
-      <section className="bg-accent py-16 text-accent-contrast sm:py-20 lg:py-24">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+      {/* ═══ Built to be maintained — sand rail ═══ */}
+      <section className="gold-seam bg-accent section-pad text-accent-contrast">
+        <Container width="wide">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <h2 className="h2 max-w-[16ch] text-accent-contrast">
+              <h2 className="max-w-[15ch] font-display text-[clamp(2.15rem,4.4vw,3.5rem)] leading-[1.0] font-medium tracking-[-0.025em]">
                 Built to be maintained after handover
               </h2>
-              <p className="lead mt-6 max-w-[34ch] text-accent-contrast/75">
-                Each product is written as a maintained system rather than a demonstration:
-                changes reviewed before merge, staged before release, and verified after.
+              <p className="mt-6 max-w-[42ch] text-[1.05rem] leading-[1.7] text-accent-contrast/80">
+                Each product is written as a maintained system rather than a demonstration: changes
+                reviewed before merge, staged before release, and verified after.
               </p>
             </div>
-            <div className="lg:col-span-7">
-              <dl className="grid gap-x-10 sm:grid-cols-3">
-                {[
-                  {
-                    title: "Recorded decisions",
-                    detail:
-                      "Commit messages and short specifications record what changed and why.",
-                  },
-                  {
-                    title: "Small releases",
-                    detail: "Changes stay small enough to review and reverse without a rebuild.",
-                  },
-                  {
-                    title: "Verified after release",
-                    detail:
-                      "Money, stock and personal data receive specific checks before and after deployment.",
-                  },
-                ].map((item) => (
-                  <div key={item.title}>
-                    <dt className="text-[1.05rem] font-semibold text-accent-contrast">
+            <dl className="grid gap-8 lg:col-span-7 sm:grid-cols-3">
+              {[
+                {
+                  title: "Recorded decisions",
+                  detail: "Commit messages and short specifications record what changed and why.",
+                },
+                {
+                  title: "Small releases",
+                  detail:
+                    "Changes stay small enough to review and reverse without a rebuild.",
+                },
+                {
+                  title: "Verified after release",
+                  detail:
+                    "Money, stock and personal data receive specific checks before and after deployment.",
+                },
+              ].map((item, i) => (
+                <div key={item.title} className="border-t border-accent-contrast/25 pt-5">
+                  <dt className="mono text-[0.72rem] tracking-[0.2em] text-accent-contrast/60">
+                    0{i + 1}
+                  </dt>
+                  <dd>
+                    <p className="mt-3 text-[1.12rem] font-semibold text-accent-contrast">
                       {item.title}
-                    </dt>
-                    <dd className="mt-2 text-[0.9375rem] leading-6 text-accent-contrast/70">
+                    </p>
+                    <p className="mt-2 text-[0.95rem] leading-[1.7] text-accent-contrast/80">
                       {item.detail}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+                    </p>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </Container>
       </section>
 
-      <section className="bg-background py-16 sm:py-20 lg:py-24">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-4">
-              <h2 className="h2 max-w-[14ch]">Why the portfolio looks the way it does</h2>
-            </div>
-            <div className="lg:col-span-8">
-              <dl>
-                {principles.map((item) => (
-                  <div key={item.title} className="grid gap-1 py-5 sm:grid-cols-12 sm:gap-6">
-                    <dt className="text-[1.05rem] font-semibold text-foreground sm:col-span-4">
-                      {item.title}
-                    </dt>
-                    <dd className="text-[0.9375rem] leading-6 text-foreground-subtle sm:col-span-8">
-                      {item.detail}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-4 max-w-2xl text-[0.9375rem] leading-6 text-foreground-subtle">
-                Client project work is not listed here. It is described only with the client&apos;s
-                written permission, and that permission has not been sought for this site.
-              </p>
+      {/* ═══ Principles — editorial rows ═══ */}
+      <section className="bg-background section-pad">
+        <Container width="wide">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="section-index">{"// Principles"}</p>
+              <h2 className="mt-5 max-w-[18ch] font-display text-[clamp(2.05rem,4vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.025em]">
+                Why the portfolio looks the way it does.
+              </h2>
             </div>
           </div>
+          <dl className="mt-12">
+            {principles.map((item, i) => (
+              <div
+                key={item.title}
+                className="grid gap-3 border-t border-line py-7 last:border-b lg:grid-cols-12 lg:gap-10"
+              >
+                <dt className="flex items-baseline gap-4 lg:col-span-5">
+                  <span className="mono text-[0.72rem] tracking-[0.2em] text-gold">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-display text-[clamp(1.45rem,2.4vw,1.95rem)] leading-tight tracking-[-0.02em]">
+                    {item.title}
+                  </span>
+                </dt>
+                <dd className="max-w-[62ch] text-[1.02rem] leading-[1.75] text-foreground-subtle lg:col-span-7">
+                  {item.detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </Container>
       </section>
 
-      <section className="bg-accent py-16 text-accent-contrast sm:py-20">
-        <Container>
+      {/* ═══ Closing CTA ═══ */}
+      <section className="gold-seam bg-accent section-pad text-accent-contrast">
+        <Container width="wide">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="lg:col-span-8">
-              <h2 className="h2 max-w-[18ch] text-accent-contrast">A problem close to one of these?</h2>
-              <p className="mt-4 max-w-2xl text-[1rem] leading-7 text-accent-contrast/75">
+              <h2 className="font-display text-[clamp(2.15rem,4.6vw,3.6rem)] leading-[1.0] font-medium tracking-[-0.028em]">
+                A problem close to one of these?
+              </h2>
+              <p className="mt-5 max-w-2xl text-[1.05rem] leading-[1.7] text-accent-contrast/80">
                 Tell us how your organisation handles it today. We will say whether the work is a
                 fit.
               </p>
@@ -282,5 +363,3 @@ export default function WorkPage() {
     </>
   );
 }
-
-

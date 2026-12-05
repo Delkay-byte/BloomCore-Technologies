@@ -1,5 +1,5 @@
-﻿import type { Metadata } from "next";
-import { ArrowLink, Container, PageHero } from "@/components/Page";
+import type { Metadata } from "next";
+import { ArrowLink, Container } from "@/components/Page";
 import { ButtonLink } from "@/components/ui/Button";
 import { BRAND, CONTACT, ROUTES } from "@/lib/brand";
 
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Privacy — ${BRAND.name}`,
     url: "/privacy",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: BRAND.name }],
     description:
       "What this website collects, optional analytics, how enquiries are used, retention and your rights under Ghana's Data Protection Act.",
   },
@@ -118,125 +119,136 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Privacy"
-        title="How BloomCore handles personal data."
-        lead="This notice covers this website and direct enquiries to the company. It is written to be read, not to hide behind legal phrasing."
-      />
+      {/* ═══ Document masthead — legal typography ═══ */}
+      <section className="relative overflow-hidden border-b border-line/70 bg-background pt-[128px] pb-12 lg:pt-[176px] lg:pb-14">
+        <div aria-hidden="true" className="absolute inset-0 grain" />
+        <Container width="wide">
+          <div className="flex items-center gap-4">
+            <p className="label text-gold">Document</p>
+            <span aria-hidden="true" className="h-px flex-1 bg-line" />
+            <p className="label text-foreground-faint">Privacy</p>
+          </div>
 
-      <section className="bg-surface pt-10 pb-16 sm:pt-12 sm:pb-20 lg:pb-24">
-        <Container>
+          <h1 className="mt-10 max-w-[18ch] font-display text-[clamp(2.75rem,6.2vw,5.4rem)] leading-[0.96] font-medium tracking-[-0.03em]">
+            How BloomCore handles personal data.
+          </h1>
+
+          <p className="mt-8 max-w-[58ch] font-display text-[clamp(1.2rem,2vw,1.65rem)] leading-[1.35] text-foreground-subtle">
+            This notice covers this website and direct enquiries to the company. It is written to be
+            read, not to hide behind legal phrasing.
+          </p>
+
+          {/* document meta bar */}
+          <dl className="mt-10 grid gap-px border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Effective date", "11 November 2026"],
+              ["Scope", "Website & enquiries"],
+              ["Controller", BRAND.name],
+              ["Framework", "Act 843"],
+            ].map(([term, value]) => (
+              <div key={term} className="border-b border-line px-1 py-5 lg:px-6">
+                <dt className="label text-foreground-faint">{term}</dt>
+                <dd className="mt-2 text-[1.02rem] font-semibold text-foreground">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
+      {/* ═══ Document body — contents rail + reading column ═══ */}
+      <section className="bg-background section-pad">
+        <Container width="wide">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            {/* contents rail */}
             <aside className="lg:col-span-3">
-              <details className="group rounded-[var(--radius)] bg-surface p-4 lg:hidden">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9375rem] font-bold text-foreground [&::-webkit-details-marker]:hidden">
-                  Contents
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 12 12"
-                    fill="none"
-                    aria-hidden="true"
-                    className="transition-transform group-open:rotate-180"
-                  >
-                    <path d="M2 4.5L6 8.5L10 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                  </svg>
-                </summary>
-                <nav aria-label="Privacy notice sections (mobile)" className="mt-3">
-                  <ul className="flex flex-col gap-2">
-                    {sections.map((section) => (
-                      <li key={section.id}>
-                        <a
-                          href={`#${section.id}`}
-                          className="text-[0.9375rem] text-foreground-subtle underline-offset-4 hover:text-foreground hover:underline"
-                        >
-                          {section.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              </details>
-              <div className="hidden lg:sticky lg:top-28 lg:block">
-                <p className="text-[0.8125rem] font-semibold text-foreground-faint">
-                  On this page
-                </p>
-                <nav aria-label="Privacy notice sections" className="mt-4">
-                  <ul className="flex flex-col gap-2">
-                    {sections.map((section) => (
-                      <li key={section.id}>
-                        <a
-                          href={`#${section.id}`}
-                          className="text-[0.9375rem] text-foreground-subtle underline-offset-4 transition-colors hover:text-foreground hover:underline"
-                        >
-                          {section.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-                <div className="mt-6">
-                  <p className="text-[0.8125rem] font-semibold text-foreground-faint">
-                    Effective date
-                  </p>
-                  <p className="mt-1 text-[0.9375rem] text-foreground-subtle">11 November 2026</p>
+              <div className="sticky top-28">
+                <p className="label text-gold">Contents</p>
+                <ol className="mt-5">
+                  {sections.map((section, i) => (
+                    <li key={section.id} className="border-t border-line">
+                      <a
+                        href={`#${section.id}`}
+                        className="flex items-baseline gap-3 py-3 text-[0.95rem] text-foreground-subtle transition-colors hover:text-gold"
+                      >
+                        <span className="mono text-[0.72rem] tracking-[0.16em] text-gold">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        {section.title}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-6 border-t border-line pt-4">
+                  <p className="label text-foreground-faint">Effective date</p>
+                  <p className="mt-2 text-[0.98rem] text-foreground">11 November 2026</p>
                 </div>
               </div>
             </aside>
 
-            <div className="max-w-[70ch] lg:col-span-9">
-              <div className="border-l-4 border-foreground bg-muted p-5 sm:p-6">
-                <p className="text-[0.8125rem] font-semibold text-foreground-faint">
-                  Status of this notice
-                </p>
-                <p className="mt-3 text-[0.9375rem] leading-6 text-foreground-subtle">
+            {/* reading column */}
+            <div className="lg:col-span-8">
+              {/* status note */}
+              <aside className="rounded-[14px] border border-gold/35 bg-gold/[0.07] px-6 py-5">
+                <p className="label text-gold">Status of this notice</p>
+                <p className="mt-2.5 text-[0.98rem] leading-[1.75] text-foreground-subtle">
                   This notice describes the company&apos;s current practice. It has not yet been
                   reviewed by a Ghanaian legal practitioner, and it should not be read as a
                   statement that every requirement of Act 843 has been formally satisfied. The
-                  company intends to obtain that review and to update this page when it is
-                  complete.
+                  company intends to obtain that review and to update this page when it is complete.
                 </p>
-              </div>
+              </aside>
 
-              <div className="mt-10 flex flex-col gap-10">
-                {sections.map((section) => (
+              <div className="mt-12 flex flex-col gap-12">
+                {sections.map((section, i) => (
                   <section key={section.id} id={section.id} className="scroll-mt-28">
-                    <h2 className="h3 text-foreground">{section.title}</h2>
-                    <div className="mt-3 flex flex-col gap-3">
-                      {section.body.map((paragraph) => (
-                        <p
-                          key={paragraph.slice(0, 40)}
-                          className="text-[1rem] leading-7 text-foreground-subtle"
-                        >
-                          {paragraph}
-                        </p>
-                      ))}
+                    <div className="grid gap-4 border-t border-line pt-6 lg:grid-cols-[4.5rem_1fr] lg:gap-8">
+                      <p className="font-display text-[2.4rem] leading-[0.8] text-gold/45">
+                        {String(i + 1).padStart(2, "0")}
+                      </p>
+                      <div>
+                        <h2 className="font-display text-[clamp(1.65rem,3vw,2.35rem)] leading-[1.1] font-medium tracking-[-0.022em]">
+                          {section.title}
+                        </h2>
+                        <div className="mt-5 flex max-w-[68ch] flex-col gap-4 text-[1.04rem] leading-[1.8] text-foreground-subtle">
+                          {section.body.map((paragraph) => (
+                            <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                          ))}
+                        </div>
+                      </div>
                     </div>
                   </section>
                 ))}
               </div>
+            </div>
+          </div>
+        </Container>
+      </section>
 
-              <div className="mt-12 bg-background p-6">
-                <h2 className="h3">Ask before you assume</h2>
-                <p className="mt-3 max-w-xl text-[0.9375rem] leading-6 text-foreground-subtle">
-                  If something here is unclear, or you want to know what data the company holds
-                  about you, write to {CONTACT.email}. A specific question gets a specific answer.
-                </p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <ButtonLink
-                    href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Privacy enquiry")}`}
-                  >
-                    Email a privacy question
-                  </ButtonLink>
-                  <ButtonLink href={ROUTES.contact} variant="outline">
-                    All contact details
-                  </ButtonLink>
-                </div>
+      {/* ═══ Closing ═══ */}
+      <section className="border-t border-line/70 bg-surface/25 section-pad">
+        <Container width="wide">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+            <div className="lg:col-span-7">
+              <h2 className="max-w-[15ch] font-display text-[clamp(2.05rem,4vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.025em]">
+                Ask before you assume
+              </h2>
+              <p className="mt-6 max-w-[54ch] text-[1.05rem] leading-[1.75] text-foreground-subtle">
+                If something here is unclear, or you want to know what data the company holds about
+                you, write to {CONTACT.email}. A specific question gets a specific answer.
+              </p>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="flex flex-wrap items-center gap-3">
+                <ButtonLink href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Privacy question")}`}>
+                  Email a privacy question
+                </ButtonLink>
+                <ButtonLink href={ROUTES.contact} variant="outline">
+                  All contact details
+                </ButtonLink>
               </div>
-
-              <div className="mt-8">
+              <p className="mt-6">
                 <ArrowLink href={ROUTES.about}>About BloomCore Technologies</ArrowLink>
-              </div>
+              </p>
             </div>
           </div>
         </Container>
@@ -244,5 +256,3 @@ export default function PrivacyPage() {
     </>
   );
 }
-
-
