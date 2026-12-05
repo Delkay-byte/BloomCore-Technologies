@@ -1,6 +1,6 @@
 {
-  "base": "http://localhost:3100",
-  "generatedAt": "2026-12-05T18:17:24.952Z",
+  "base": "https://bloomcoretech.com",
+  "generatedAt": "2026-12-05T18:36:12.905Z",
   "results": [
     {
       "id": "quick input[name=\"fullName\"]",

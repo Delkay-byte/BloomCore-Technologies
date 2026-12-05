@@ -75,6 +75,14 @@ feature.
 | Defects found | 10 |
 | Defects fixed | 10 |
 
+## Release status
+
+Pushed to `origin/main` as `e25c84c` and deployed to Cloudflare (`npm run deploy`). Worker version
+`3d776069-e2c7-43a0-a53a-368f042629ad`. Live verification: 70/70 field-contrast checks, 19/19 sequential smoke
+checks, 422 validation from the enquiry endpoint with no record written, and a Cloudflare Access challenge on the
+internal API. A full 274-check crawl against the live domain hit intermittent edge `503`s under sustained load;
+the same deployment passed when probed sequentially. See `test-results.md` for the exact evidence and limitation.
+
 ## Known limitations
 
 1. **LinkedIn returns HTTP 999** to automated clients. The URL is well-formed and points at the founder's profile,

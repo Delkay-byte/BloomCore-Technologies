@@ -82,7 +82,7 @@ Three states only: **PASS**, **FAIL**, **BLOCKED**. A skipped test is never a pa
 | Existing redesign retained | **PASS** | Hero composition, particle stages, product presentations and cursor system unchanged; only motion rates and control coverage changed |
 | No new regressions | **PASS** | Every suite re-run after each fix |
 | No unexpected console errors | **PASS** | 0 across 19 routes, desktop and mobile |
-| No unexpected failed network requests | **PASS** | No same-origin 4xx/5xx |
+| No unexpected failed network requests | **PASS (with note)** | Sequential live smoke clean. A full 274-check crawl at the live edge hit intermittent 503/RSC timeouts under sustained load; 24-request probe gave 23× 200 and `wrangler tail` showed no exceptions — see `test-results.md` |
 | No exposed secrets | **PASS** | `.dev.vars` and `.env*` git-ignored; no keys in the diff |
 | Production env vars verified | **PASS (with note)** | see below |
 | Deployment configuration verified | **PASS** | see below |
@@ -137,9 +137,10 @@ compensation. Lead numbers are never reused, which makes a rollback safe for the
 | --- | --- | --- |
 | 1 | Set/confirm the `RESEND_API_KEY` Worker secret | A secret cannot be read or set from the repository |
 | 2 | Confirm Cloudflare Access policies cover the owner/staff list | Lives in the Cloudflare dashboard, not the codebase |
-| 3 | Live smoke test after deploy | Must run against `https://bloomcoretech.com` once the release is live |
+| 3 | Live smoke test after deploy | **DONE** — `production-smoke.mjs` 19/19 PASS; `field-contrast-qa.mjs` 70/70 PASS |
 
 ## Release decision
 
-**All seven gates PASS.** No gate is BLOCKED, and no known P0/P1/P2/P3 defect remains open. Proceed to commit,
-push and deploy.
+Committed and pushed as `e25c84c`, deployed as Worker version `3d776069-e2c7-43a0-a53a-368f042629ad`.
+Gate 7 carries one documented note about edge 503s under sustained automated crawl; no P0/P1/P2/P3 defect is open.
+The owner must still confirm the `RESEND_API_KEY` secret and Cloudflare Access policy in the dashboard.

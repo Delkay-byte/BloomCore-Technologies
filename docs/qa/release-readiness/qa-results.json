@@ -1,6 +1,6 @@
 {
-  "base": "http://localhost:3100",
-  "generatedAt": "2026-12-05T18:20:20.930Z",
+  "base": "https://bloomcoretech.com",
+  "generatedAt": "2026-12-05T18:37:33.386Z",
   "results": [
     {
       "route": "/",
@@ -1619,8 +1619,8 @@
     {
       "route": "/",
       "name": "internal links resolve",
-      "ok": true,
-      "detail": ""
+      "ok": false,
+      "detail": "ERR /resources/mobile-money-business-recordkeeping TimeoutError: apiRequestContext.get: Timeout 20000ms exceede"
     },
     {
       "route": "/404",
@@ -1637,14 +1637,14 @@
     {
       "route": "console",
       "name": "no console or page errors",
-      "ok": true,
-      "detail": ""
+      "ok": false,
+      "detail": "/resources/mobile-money-business-recordkeeping: Failed to load resource: the server responded with a status of 503 () | /resources/electrical-shop-stock-control: Failed to load resource: the server responded with a status of 503 () | /resources/electrical-shop-stock-control: Failed to load resource: the server responded with a status of 503 ()"
     },
     {
       "route": "network",
       "name": "no same-origin 4xx/5xx responses",
-      "ok": true,
-      "detail": ""
+      "ok": false,
+      "detail": "/resources/mobile-money-business-recordkeeping: 503 https://bloomcoretech.com/about?_rsc=i6m6gOtL7X5ZAm-Q | /resources/electrical-shop-stock-control: 503 https://bloomcoretech.com/services?_rsc=bkZJNdbm5ArhbEU_ | /resources/electrical-shop-stock-control: 503 https://bloomcoretech.com/founder?_rsc=sEujsNmtE4iPPJFa"
     }
   ]
 }

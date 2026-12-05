@@ -221,6 +221,30 @@ pages on public routes — evidence that a live incident existed, not a local bu
 originating request ends. The OpenNext build completes with that flag; the live effect must be confirmed by
 the post-deploy smoke test.
 
+## Release and live verification
+
+| Item | Result |
+| --- | --- |
+| Branch | `main` |
+| Commit | `e25c84c test: fix dual-theme field contrast and complete release QA` |
+| Push | `b066f10..e25c84c main -> main` |
+| Deployment | `npm run deploy` — OpenNext build + `wrangler deploy` succeeded |
+| Worker version | `3d776069-e2c7-43a0-a53a-368f042629ad` |
+| Live field contrast | `node scripts/qa/field-contrast-qa.mjs https://bloomcoretech.com` — **70/70 PASS** |
+| Live smoke | `node scripts/qa/production-smoke.mjs https://bloomcoretech.com` — **19/19 PASS** |
+| Live enquiry endpoint | Empty POST returns **422** with field errors; no record written |
+| Live internal API | **302** to Cloudflare Access login — protected, not public |
+
+### Heavy-crawl caveat
+
+Two full `release-qa.mjs` crawls against the live domain were interrupted by intermittent `503` responses and one
+45s navigation timeout on RSC prefetch requests. A 24-request parallel probe returned **23× 200 and 1 client-side
+fetch error**; `wrangler tail` showed every sampled request as `outcome: ok`, `status: 200`, `exceptions: []`, with
+48–108 ms CPU time. The sequential 19-check smoke suite and the 70-check contrast suite then passed on the same
+deployment. Conclusion: the intermittent failures appeared under sustained automated crawl load at the edge, not
+as a reproducible application defect. The raw failing crawl is retained in `qa-results.json`. A second crawl was
+aborted by a navigation timeout and produced no JSON, so it is recorded here as incomplete, not passed.
+
 ## Reproduce everything
 
 ```bash

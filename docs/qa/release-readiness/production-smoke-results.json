@@ -1,0 +1,101 @@
+{
+  "base": "https://bloomcoretech.com",
+  "generatedAt": "2026-12-05T18:45:10.940Z",
+  "results": [
+    {
+      "name": "/ serves its page",
+      "ok": true,
+      "detail": "200 · BloomCore Technologies — Software Development in · https://bloomcoretech.com"
+    },
+    {
+      "name": "/about serves its page",
+      "ok": true,
+      "detail": "200 · About BloomCore Technologies · https://bloomcoretech.com/about"
+    },
+    {
+      "name": "/contact serves its page",
+      "ok": true,
+      "detail": "200 · Contact BloomCore Technologies · https://bloomcoretech.com/contact"
+    },
+    {
+      "name": "/founder serves its page",
+      "ok": true,
+      "detail": "200 · Saviour Amegayie — Founder — BloomCore Technolog · https://bloomcoretech.com/founder"
+    },
+    {
+      "name": "/products serves its page",
+      "ok": true,
+      "detail": "200 · Software Products for Ghanaian Organisations · https://bloomcoretech.com/products"
+    },
+    {
+      "name": "/products/schemeknit serves its page",
+      "ok": true,
+      "detail": "200 · SchemeKnit — Lesson Planning Software for Teache · https://bloomcoretech.com/products/schemeknit"
+    },
+    {
+      "name": "/products/maacash serves its page",
+      "ok": true,
+      "detail": "200 · MaaCash — Business Operations Software · https://bloomcoretech.com/products/maacash"
+    },
+    {
+      "name": "/products/tillproof serves its page",
+      "ok": true,
+      "detail": "200 · TillProof — Retail Software for Electrical Shops · https://bloomcoretech.com/products/tillproof"
+    },
+    {
+      "name": "/services serves its page",
+      "ok": true,
+      "detail": "200 · Software Development Services in Ghana · https://bloomcoretech.com/services"
+    },
+    {
+      "name": "/work serves its page",
+      "ok": true,
+      "detail": "200 · Software Products and Projects — BloomCore Techn · https://bloomcoretech.com/work"
+    },
+    {
+      "name": "/resources serves its page",
+      "ok": true,
+      "detail": "200 · Resources — Practical Software and Operations Gu · https://bloomcoretech.com/resources"
+    },
+    {
+      "name": "/resources/scheme-of-learning-to-weekly-lesson-plans serves its page",
+      "ok": true,
+      "detail": "200 · How to turn a scheme of learning into weekly les · https://bloomcoretech.com/resources/scheme-of-learning-to-weekly-lesson-plans"
+    },
+    {
+      "name": "/privacy serves its page",
+      "ok": true,
+      "detail": "200 · Privacy Notice — BloomCore Technologies · https://bloomcoretech.com/privacy"
+    },
+    {
+      "name": "/robots.txt available",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "/sitemap.xml available",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "internal API fails closed",
+      "ok": true,
+      "detail": "302 (302 = Cloudflare Access login challenge)"
+    },
+    {
+      "name": "enquiry endpoint validates without writing",
+      "ok": true,
+      "detail": "422 · errors present: true"
+    },
+    {
+      "name": "quick enquiry validation (dark)",
+      "ok": true,
+      "detail": "Enter your name."
+    },
+    {
+      "name": "quick enquiry validation (light)",
+      "ok": true,
+      "detail": "Enter your name."
+    }
+  ]
+}
